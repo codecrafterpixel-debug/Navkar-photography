@@ -173,6 +173,30 @@ async function deleteImage(bucketName, fileName) {
   }
 }
 
+// Chatbot Data API
+async function getChatbotData(type) {
+  try {
+    const res = await fetch(`${BACKEND_URL}/api/chatbot-data?type=${encodeURIComponent(type)}`);
+    if (!res.ok) return null;
+    return await res.json();
+  } catch (e) {
+    return null;
+  }
+}
+
+async function saveChatbotData(type, payload) {
+  try {
+    const res = await fetch(`${BACKEND_URL}/api/chatbot-data?type=${encodeURIComponent(type)}`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(payload)
+    });
+    return res.ok;
+  } catch (e) {
+    return false;
+  }
+}
+
 // Export functions for use in other files
 window.BackendAPI = {
   getImagesFromBucket,
@@ -182,6 +206,8 @@ window.BackendAPI = {
   uploadVideo,
   deleteImage,
   getPublicImageUrl,
+  getChatbotData,
+  saveChatbotData,
   GALLERY_BUCKETS,
 };
 
