@@ -1,6 +1,7 @@
 /* ==========================================================================
    Karan Photography - AI Chatbot Styles
    Website Theme: Elegant Warm Ivory (#f5f2ec) & Obsidian (#24211e) with Gold Accents
+   Fully Responsive & Overflow-Safe Across Desktop, Tablet & Small Mobile
    ========================================================================== */
 
 :root {
@@ -22,15 +23,29 @@
   --kp-chat-serif: "Playfair Display", Georgia, serif;
 }
 
+/* Strict box-sizing & containment inside chatbot root */
+#kp-chatbot-root,
+#kp-chatbot-root *,
+#kp-chatbot-root *::before,
+#kp-chatbot-root *::after {
+  box-sizing: border-box;
+}
+
+body.menu-open .kp-chat-launcher,
+body.menu-open .kp-chat-window {
+  opacity: 0 !important;
+  pointer-events: none !important;
+}
+
 /* --------------------------------------------------------------------------
-   Floating Launcher Trigger Button
+   Floating Launcher Trigger Button (Positioned cleanly above WhatsApp & IG)
    -------------------------------------------------------------------------- */
 .kp-chat-launcher {
   position: fixed;
-  bottom: 96px;
+  bottom: 172px;
   right: 28px;
-  width: 60px;
-  height: 60px;
+  width: 58px;
+  height: 58px;
   border-radius: 50%;
   background: var(--kp-chat-header-bg);
   border: 1.5px solid var(--kp-chat-gold-light);
@@ -55,7 +70,7 @@
 
 .kp-chat-launcher svg,
 .kp-chat-launcher i {
-  font-size: 24px;
+  font-size: 22px;
   color: #f5f2ec;
   transition: transform 0.3s ease;
 }
@@ -100,8 +115,8 @@
   position: absolute;
   top: 2px;
   right: 2px;
-  width: 14px;
-  height: 14px;
+  width: 13px;
+  height: 13px;
   background: #e74c3c;
   border: 2.5px solid #24211e;
   border-radius: 50%;
@@ -116,7 +131,7 @@
 /* Launcher Tooltip */
 .kp-chat-launcher-tooltip {
   position: absolute;
-  right: 74px;
+  right: 72px;
   background: #24211e;
   border: 1px solid rgba(198, 159, 104, 0.3);
   color: #f5f2ec;
@@ -147,19 +162,23 @@
 }
 
 /* --------------------------------------------------------------------------
-   Chatbot Window
+   Chatbot Window (Desktop Card + Overflow-Protected)
    -------------------------------------------------------------------------- */
 .kp-chat-window {
   position: fixed;
-  bottom: 96px;
-  right: 28px;
-  width: 390px;
-  height: 610px;
-  max-height: calc(100vh - 120px);
+  bottom: 28px;
+  right: 100px;
+  width: min(390px, calc(100vw - 124px));
+  height: min(600px, calc(100vh - 56px));
+  height: min(600px, calc(100dvh - 56px));
+  max-width: calc(100vw - 32px);
+  max-height: calc(100vh - 32px);
+  max-height: calc(100dvh - 32px);
+  min-width: 0;
   background: #ffffff;
   border: 1px solid var(--kp-chat-border);
   border-radius: 20px;
-  box-shadow: 0 20px 50px rgba(36, 33, 30, 0.14), 0 0 25px rgba(154, 109, 53, 0.08);
+  box-shadow: 0 20px 50px rgba(36, 33, 30, 0.16), 0 0 25px rgba(154, 109, 53, 0.08);
   display: flex;
   flex-direction: column;
   overflow: hidden;
@@ -168,16 +187,18 @@
   color: var(--kp-chat-text);
   opacity: 0;
   visibility: hidden;
-  transform: translateY(30px) scale(0.96);
+  pointer-events: none;
+  transform: translateY(24px) scale(0.96);
   transform-origin: bottom right;
-  transition: opacity 0.35s cubic-bezier(0.16, 1, 0.3, 1),
-              transform 0.35s cubic-bezier(0.16, 1, 0.3, 1),
-              visibility 0.35s;
+  transition: opacity 0.32s cubic-bezier(0.16, 1, 0.3, 1),
+              transform 0.32s cubic-bezier(0.16, 1, 0.3, 1),
+              visibility 0.32s;
 }
 
 .kp-chat-window.is-open {
   opacity: 1;
   visibility: visible;
+  pointer-events: auto;
   transform: translateY(0) scale(1);
 }
 
@@ -185,27 +206,32 @@
    Chat Header
    -------------------------------------------------------------------------- */
 .kp-chat-header {
-  padding: 16px 18px;
+  padding: 14px 16px;
   background: var(--kp-chat-header-bg);
   color: var(--kp-chat-header-text);
   border-bottom: 1px solid rgba(255, 255, 255, 0.08);
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: 10px;
   flex-shrink: 0;
+  min-width: 0;
+  width: 100%;
   position: relative;
 }
 
 .kp-chat-header-info {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 10px;
+  min-width: 0;
+  flex: 1 1 auto;
 }
 
 .kp-chat-avatar-wrapper {
   position: relative;
-  width: 44px;
-  height: 44px;
+  width: 40px;
+  height: 40px;
   border-radius: 50%;
   border: 1.5px solid var(--kp-chat-gold-light);
   background: #181613;
@@ -225,29 +251,37 @@
 
 .kp-chat-avatar-fallback {
   color: var(--kp-chat-gold-light);
-  font-size: 18px;
+  font-size: 16px;
 }
 
 .kp-chat-online-indicator {
   position: absolute;
-  bottom: 0px;
-  right: 0px;
-  width: 12px;
-  height: 12px;
+  bottom: -1px;
+  right: -1px;
+  width: 11px;
+  height: 11px;
   border-radius: 50%;
   background: var(--kp-chat-online);
   border: 2px solid var(--kp-chat-header-bg);
   box-shadow: 0 0 8px rgba(46, 204, 113, 0.8);
 }
 
+.kp-chat-title-group {
+  min-width: 0;
+  flex: 1 1 auto;
+}
+
 .kp-chat-title-group h3 {
   font-family: var(--kp-chat-serif);
-  font-size: 16px;
+  font-size: 15px;
   color: #fff;
   font-weight: 600;
   margin: 0;
-  line-height: 1.2;
+  line-height: 1.25;
   letter-spacing: 0.02em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .kp-chat-subtitle {
@@ -256,7 +290,14 @@
   display: flex;
   align-items: center;
   gap: 5px;
-  margin-top: 3px;
+  margin-top: 2px;
+  min-width: 0;
+}
+
+.kp-chat-subtitle span:last-child {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .kp-chat-subtitle .kp-dot-mini {
@@ -265,6 +306,7 @@
   background: var(--kp-chat-online);
   border-radius: 50%;
   display: inline-block;
+  flex-shrink: 0;
 }
 
 /* Header Action Buttons */
@@ -272,6 +314,7 @@
   display: flex;
   align-items: center;
   gap: 6px;
+  flex-shrink: 0;
 }
 
 .kp-chat-header-btn {
@@ -288,6 +331,7 @@
   transition: all 0.25s ease;
   font-size: 13px;
   text-decoration: none;
+  flex-shrink: 0;
 }
 
 .kp-chat-header-btn:hover {
@@ -307,10 +351,15 @@
   display: flex;
   gap: 6px;
   overflow-x: auto;
+  overflow-y: hidden;
   white-space: nowrap;
   scrollbar-width: none;
   -ms-overflow-style: none;
   flex-shrink: 0;
+  min-width: 0;
+  width: 100%;
+  max-width: 100%;
+  -webkit-overflow-scrolling: touch;
 }
 
 .kp-chat-persistent-bar::-webkit-scrollbar {
@@ -321,7 +370,7 @@
   background: #ffffff;
   border: 1px solid var(--kp-chat-border);
   color: var(--kp-chat-text);
-  padding: 6px 12px;
+  padding: 6px 11px;
   border-radius: 14px;
   font-size: 11px;
   font-weight: 500;
@@ -347,14 +396,21 @@
    Messages Body Container (Website Ivory Background)
    -------------------------------------------------------------------------- */
 .kp-chat-body {
-  flex: 1;
-  padding: 16px 14px;
+  flex: 1 1 auto;
+  min-height: 0;
+  min-width: 0;
+  width: 100%;
+  max-width: 100%;
+  padding: 14px 12px;
   overflow-y: auto;
+  overflow-x: hidden;
+  overscroll-behavior: contain;
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 10px;
   scroll-behavior: smooth;
   background: var(--kp-chat-bg);
+  -webkit-overflow-scrolling: touch;
 }
 
 .kp-chat-body::-webkit-scrollbar {
@@ -384,7 +440,8 @@
   background: rgba(36, 33, 30, 0.06);
   padding: 4px 10px;
   border-radius: 12px;
-  margin: 4px 0;
+  margin: 2px 0;
+  flex-shrink: 0;
 }
 
 /* Message Rows */
@@ -393,6 +450,7 @@
   gap: 8px;
   align-items: flex-end;
   max-width: 92%;
+  min-width: 0;
   animation: kpMsgFadeIn 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 
@@ -428,14 +486,18 @@
 .kp-message-content {
   display: flex;
   flex-direction: column;
+  min-width: 0;
+  max-width: 100%;
 }
 
 .kp-message-bubble {
-  padding: 11px 14px;
+  padding: 10px 13px;
   border-radius: 16px;
   font-size: 13.5px;
   line-height: 1.5;
+  overflow-wrap: anywhere;
   word-break: break-word;
+  max-width: 100%;
   position: relative;
 }
 
@@ -475,6 +537,7 @@
   align-self: flex-start;
   gap: 8px;
   align-items: flex-end;
+  max-width: 90%;
   animation: kpMsgFadeIn 0.2s ease forwards;
 }
 
@@ -534,9 +597,10 @@
 .kp-chat-quick-replies {
   display: flex;
   flex-wrap: wrap;
-  gap: 7px;
+  gap: 6px;
   margin-top: 6px;
   padding: 2px 0;
+  max-width: 100%;
   animation: kpMsgFadeIn 0.3s ease forwards;
 }
 
@@ -544,10 +608,14 @@
   background: #ffffff;
   border: 1px solid var(--kp-chat-border);
   color: var(--kp-chat-text);
-  padding: 8px 13px;
-  border-radius: 20px;
+  padding: 7px 12px;
+  border-radius: 18px;
   font-size: 12px;
   font-weight: 500;
+  line-height: 1.3;
+  max-width: 100%;
+  white-space: normal;
+  text-align: left;
   cursor: pointer;
   transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
   display: inline-flex;
@@ -596,7 +664,7 @@
   font-weight: 600;
   border: none;
   box-shadow: 0 4px 15px rgba(37, 211, 102, 0.3);
-  padding: 10px 16px;
+  padding: 9px 14px;
 }
 
 .kp-quick-btn.btn-whatsapp-action:hover {
@@ -609,20 +677,27 @@
    Input Footer Area (Website Theme)
    -------------------------------------------------------------------------- */
 .kp-chat-footer {
-  padding: 12px 14px;
+  padding: 10px 12px;
+  padding-bottom: max(10px, env(safe-area-inset-bottom));
   background: #ffffff;
   border-top: 1px solid var(--kp-chat-border);
   flex-shrink: 0;
+  min-width: 0;
+  width: 100%;
+  max-width: 100%;
 }
 
 .kp-chat-input-form {
   display: flex;
   align-items: center;
   gap: 8px;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
   background: #f5f2ec;
   border: 1px solid var(--kp-chat-border);
   border-radius: 25px;
-  padding: 4px 6px 4px 16px;
+  padding: 4px 5px 4px 14px;
   transition: all 0.25s ease;
 }
 
@@ -633,7 +708,9 @@
 }
 
 .kp-chat-input {
-  flex: 1;
+  flex: 1 1 auto;
+  min-width: 0;
+  width: 100%;
   background: transparent;
   border: none;
   color: var(--kp-chat-text);
@@ -648,8 +725,8 @@
 }
 
 .kp-chat-send-btn {
-  width: 38px;
-  height: 38px;
+  width: 36px;
+  height: 36px;
   border-radius: 50%;
   background: var(--kp-chat-header-bg);
   color: #f5f2ec;
@@ -677,14 +754,19 @@
 }
 
 /* --------------------------------------------------------------------------
-   Mobile Responsiveness (Full-width bottom sheet)
+   Tablet & Landscape Mobile Breakpoints (<= 850px)
    -------------------------------------------------------------------------- */
-@media (max-width: 600px) {
+@media (max-width: 850px) {
   .kp-chat-launcher {
-    right: 16px;
-    bottom: 84px;
-    width: 54px;
-    height: 54px;
+    right: 18px;
+    bottom: 150px;
+    width: 52px;
+    height: 52px;
+  }
+
+  .kp-chat-launcher svg,
+  .kp-chat-launcher i {
+    font-size: 20px;
   }
 
   .kp-chat-launcher-tooltip {
@@ -692,44 +774,202 @@
   }
 
   .kp-chat-window {
-    right: 0;
-    left: 0;
-    bottom: 0;
-    width: 100%;
-    height: 92vh;
-    max-height: 92vh;
-    border-radius: 24px 24px 0 0;
-    border-bottom: none;
-    transform: translateY(100%);
+    right: 82px;
+    bottom: 18px;
+    width: min(380px, calc(100vw - 100px));
+    height: min(540px, calc(100vh - 36px));
+    height: min(540px, calc(100dvh - 36px));
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Mobile Responsiveness (Compact Floating Card, Zero Overflow)
+   -------------------------------------------------------------------------- */
+@media (max-width: 680px) {
+  .kp-chat-window {
+    left: 12px;
+    right: 12px;
+    bottom: max(12px, env(safe-area-inset-bottom));
+    width: auto;
+    max-width: 420px;
+    margin-left: auto;
+    margin-right: auto;
+    height: min(490px, 72vh);
+    height: min(490px, 72dvh, calc(100dvh - 24px));
+    max-height: calc(100vh - 24px);
+    max-height: calc(100dvh - 24px);
+    border-radius: 18px;
+    transform: translateY(20px) scale(0.97);
+    transform-origin: bottom center;
   }
 
   .kp-chat-window.is-open {
-    transform: translateY(0);
+    transform: translateY(0) scale(1);
   }
 
   .kp-chat-header {
-    padding: 14px 16px;
-    border-radius: 24px 24px 0 0;
+    padding: 12px 14px;
+    border-radius: 18px 18px 0 0;
   }
 
-  /* Grab handle indicator on mobile sheet */
-  .kp-chat-header::before {
-    content: "";
-    position: absolute;
-    top: 6px;
-    left: 50%;
-    transform: translateX(-50%);
-    width: 38px;
-    height: 4px;
-    background: rgba(255, 255, 255, 0.25);
-    border-radius: 2px;
+  .kp-chat-avatar-wrapper {
+    width: 36px;
+    height: 36px;
+  }
+
+  .kp-chat-title-group h3 {
+    font-size: 14.5px;
+  }
+
+  .kp-chat-subtitle {
+    font-size: 10.5px;
+  }
+
+  .kp-chat-header-btn {
+    width: 30px;
+    height: 30px;
+    font-size: 12px;
+  }
+
+  .kp-chat-persistent-bar {
+    padding: 7px 10px;
+    gap: 6px;
+  }
+
+  .kp-chat-persistent-btn {
+    padding: 5px 10px;
+    font-size: 10.5px;
   }
 
   .kp-chat-body {
-    padding: 14px 12px;
+    padding: 12px 10px;
+    gap: 9px;
+  }
+
+  .kp-message-row {
+    max-width: 94%;
+    gap: 6px;
+  }
+
+  .kp-message-avatar {
+    width: 24px;
+    height: 24px;
+    font-size: 10.5px;
   }
 
   .kp-message-bubble {
+    padding: 9px 12px;
     font-size: 13px;
+    line-height: 1.45;
+  }
+
+  .kp-quick-btn {
+    padding: 7px 11px;
+    font-size: 11.5px;
+  }
+
+  /* 16px prevents iOS Safari auto-zoom & viewport shift when typing */
+  .kp-chat-input {
+    font-size: 16px;
+    padding: 6px 0;
+  }
+
+  .kp-chat-footer {
+    padding: 8px 10px;
+    padding-bottom: max(8px, env(safe-area-inset-bottom));
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Small Mobile Breakpoints (<= 520px and <= 360px)
+   -------------------------------------------------------------------------- */
+@media (max-width: 520px) {
+  .kp-chat-launcher {
+    right: 12px;
+    bottom: 142px;
+    width: 52px;
+    height: 52px;
+  }
+
+  .kp-chat-window {
+    left: 10px;
+    right: 10px;
+    bottom: max(10px, env(safe-area-inset-bottom));
+    height: min(460px, 70vh);
+    height: min(460px, 70dvh, calc(100dvh - 20px));
+    max-height: calc(100vh - 20px);
+    max-height: calc(100dvh - 20px);
+  }
+}
+
+@media (max-width: 360px) {
+  .kp-chat-launcher {
+    right: 10px;
+    bottom: 128px;
+    width: 48px;
+    height: 48px;
+  }
+
+  .kp-chat-launcher svg,
+  .kp-chat-launcher i {
+    font-size: 18px;
+  }
+
+  .kp-chat-window {
+    left: 8px;
+    right: 8px;
+    bottom: max(8px, env(safe-area-inset-bottom));
+    border-radius: 16px;
+    height: min(430px, 68vh);
+    height: min(430px, 68dvh, calc(100dvh - 16px));
+    max-height: calc(100vh - 16px);
+    max-height: calc(100dvh - 16px);
+  }
+
+  .kp-chat-header {
+    padding: 10px 12px;
+    border-radius: 16px 16px 0 0;
+  }
+
+  .kp-chat-avatar-wrapper {
+    width: 32px;
+    height: 32px;
+  }
+
+  .kp-chat-title-group h3 {
+    font-size: 13.5px;
+  }
+
+  .kp-message-avatar {
+    display: none;
+  }
+
+  .kp-message-row {
+    max-width: 96%;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Short / Landscape Viewports (e.g. rotated phones or open virtual keyboard)
+   -------------------------------------------------------------------------- */
+@media (max-height: 540px) {
+  .kp-chat-window {
+    bottom: 8px;
+    height: calc(100vh - 16px);
+    height: calc(100dvh - 16px);
+    max-height: calc(100vh - 16px);
+    max-height: calc(100dvh - 16px);
+  }
+
+  .kp-chat-header {
+    padding: 8px 14px;
+  }
+
+  .kp-chat-persistent-bar {
+    padding: 5px 10px;
+  }
+
+  .kp-chat-footer {
+    padding: 6px 10px;
   }
 }
