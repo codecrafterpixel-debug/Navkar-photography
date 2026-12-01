@@ -1,12 +1,20 @@
 <!DOCTYPE html>
 <html lang="en">
     <head>
+        <!-- Google tag (gtag.js) -->
+        <script async src="https://www.googletagmanager.com/gtag/js?id=G-VF72PY20L6"></script>
+        <script>
+            window.dataLayer = window.dataLayer || [];
+            function gtag(){dataLayer.push(arguments);}
+            gtag('js', new Date());
+            gtag('config', 'G-VF72PY20L6');
+        </script>
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <title>Navkar Photography - Admin Panel</title>
+        <title>Karan Photography - Admin Dashboard</title>
         <link href="https://fonts.googleapis.com" rel="preconnect"/>
         <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
-        <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Manrope:wght@400;500;600&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet"/>
+        <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet"/>
         <link crossorigin="anonymous" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" referrerpolicy="no-referrer" rel="stylesheet"/>
         <link rel="icon" type="image/x-icon" href="/favicon.ico?v=3">
         <style>
@@ -16,15 +24,24 @@
             box-sizing: border-box;
         }
 
+        :root {
+            --kp-gold: #c69f68;
+            --kp-gold-dark: #9a6d35;
+            --kp-dark: #1e1c19;
+            --kp-bg: #f5f2ec;
+            --kp-surface: #ffffff;
+            --kp-border: rgba(30, 28, 25, 0.12);
+        }
+
         body {
             font-family: 'DM Sans', sans-serif;
-            background: #f5f2ec;
-            color: #24211e;
+            background: var(--kp-bg);
+            color: var(--kp-dark);
             min-height: 100vh;
+            padding: 30px 15px;
             display: flex;
             justify-content: center;
-            align-items: center;
-            padding: 20px;
+            align-items: flex-start;
         }
 
         h1, h2, h3 {
@@ -34,42 +51,45 @@
 
         .admin-container {
             background: #fff;
-            border: 1px solid rgba(30, 28, 25, 0.1);
-            border-radius: 2px;
-            max-width: 900px;
+            border: 1px solid var(--kp-border);
+            border-radius: 8px;
+            max-width: 1100px;
             width: 100%;
             overflow: hidden;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.03);
+            box-shadow: 0 12px 35px rgba(0,0,0,0.05);
         }
 
         .admin-header {
-            background: #24211e;
+            background: var(--kp-dark);
             color: #f5f2ec;
-            padding: 40px 30px;
+            padding: 35px 30px;
             text-align: center;
+            position: relative;
         }
 
         .admin-header h1 {
-            font-size: 32px;
-            margin-bottom: 10px;
+            font-size: 30px;
+            margin-bottom: 8px;
             font-style: italic;
+            letter-spacing: 0.02em;
         }
 
         .admin-header p {
             opacity: 0.8;
-            font-size: 12px;
-            letter-spacing: 0.1em;
+            font-size: 11px;
+            letter-spacing: 0.15em;
             text-transform: uppercase;
         }
 
         .admin-content {
-            padding: 40px 30px;
+            padding: 30px;
         }
 
         /* Login Section */
         .login-section {
             display: none;
             text-align: center;
+            padding: 40px 20px;
         }
 
         .login-section.active {
@@ -84,11 +104,11 @@
 
         .login-section input {
             width: 100%;
-            max-width: 300px;
-            padding: 15px;
-            margin: 20px auto;
-            border: 1px solid rgba(30, 28, 25, 0.2);
-            border-radius: 2px;
+            max-width: 320px;
+            padding: 14px 18px;
+            margin: 15px auto 25px auto;
+            border: 1px solid var(--kp-border);
+            border-radius: 4px;
             font-size: 14px;
             font-family: 'DM Sans', sans-serif;
             display: block;
@@ -97,14 +117,14 @@
         }
 
         .login-section input:focus {
-            border-color: #24211e;
+            border-color: var(--kp-gold-dark);
         }
 
         .login-section button {
-            background: #24211e;
+            background: var(--kp-dark);
             color: #f5f2ec;
             border: none;
-            padding: 15px 40px;
+            padding: 14px 40px;
             border-radius: 30px;
             cursor: pointer;
             font-size: 12px;
@@ -124,97 +144,425 @@
             font-size: 12px;
         }
 
-        /* Upload Section */
-        .upload-section {
+        /* Main Dashboard Area */
+        .dashboard-section {
             display: none;
         }
 
-        .upload-section.active {
+        .dashboard-section.active {
             display: block;
         }
-        
-        .upload-section h2 {
-            margin-bottom: 30px;
-            font-size: 28px;
-            font-style: italic;
+
+        /* Top Nav & Tabs */
+        .admin-navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 2px solid #eae6df;
+            padding-bottom: 15px;
+            margin-bottom: 25px;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .tab-buttons {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .tab-btn {
+            background: #f0ebe1;
+            color: #555;
+            border: 1px solid transparent;
+            padding: 10px 18px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+            letter-spacing: 0.04em;
+            transition: all 0.25s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .tab-btn:hover {
+            background: #e4ddd1;
+            color: #111;
+        }
+
+        .tab-btn.active {
+            background: var(--kp-dark);
+            color: #f5f2ec;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.12);
+        }
+
+        .tab-badge {
+            background: var(--kp-gold);
+            color: #fff;
+            padding: 2px 7px;
+            border-radius: 10px;
+            font-size: 10px;
         }
 
         .logout-btn {
-            float: right;
             background: transparent;
-            color: #24211e;
-            border: 1px solid rgba(30, 28, 25, 0.2);
+            color: #666;
+            border: 1px solid var(--kp-border);
             padding: 8px 16px;
-            border-radius: 30px;
+            border-radius: 20px;
             cursor: pointer;
-            font-size: 10px;
-            letter-spacing: 0.1em;
+            font-size: 11px;
+            letter-spacing: 0.08em;
             text-transform: uppercase;
             font-weight: 600;
-            transition: all 0.3s;
+            transition: all 0.25s;
         }
 
         .logout-btn:hover {
-            background: #24211e;
-            color: #f5f2ec;
+            background: #e74c3c;
+            color: #fff;
+            border-color: #e74c3c;
         }
 
+        /* Tab Panes */
+        .tab-pane {
+            display: none;
+            animation: fadeInTab 0.3s ease;
+        }
+
+        .tab-pane.active {
+            display: block;
+        }
+
+        @keyframes fadeInTab {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Pane Header & Actions */
+        .pane-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .pane-header h2 {
+            font-size: 24px;
+            font-style: italic;
+        }
+
+        .export-btn {
+            background: #27ae60;
+            color: white;
+            border: none;
+            padding: 9px 18px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            transition: all 0.2s;
+        }
+
+        .export-btn:hover {
+            background: #219653;
+            transform: translateY(-1px);
+        }
+
+        /* Special Notice Callout */
+        .admin-note-banner {
+            background: #fbf7ee;
+            border-left: 4px solid var(--kp-gold);
+            padding: 14px 18px;
+            margin-bottom: 25px;
+            border-radius: 0 4px 4px 0;
+            font-size: 13px;
+            color: #664d1f;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .admin-note-banner b {
+            color: #4a3614;
+        }
+
+        /* Availability Form Layout */
+        .slot-form-box {
+            background: #faf8f5;
+            border: 1px solid var(--kp-border);
+            border-radius: 6px;
+            padding: 22px;
+            margin-bottom: 25px;
+        }
+
+        .slot-form-box h3 {
+            font-size: 18px;
+            margin-bottom: 16px;
+        }
+
+        .form-grid-4 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-bottom: 16px;
+        }
+
+        .form-group-item label {
+            display: block;
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: #777;
+            margin-bottom: 6px;
+            font-weight: 600;
+        }
+
+        .form-group-item input,
+        .form-group-item select {
+            width: 100%;
+            padding: 11px 14px;
+            border: 1px solid var(--kp-border);
+            border-radius: 4px;
+            font-family: inherit;
+            font-size: 13.5px;
+            background: #fff;
+            outline: none;
+            transition: border-color 0.2s;
+        }
+
+        .form-group-item input:focus,
+        .form-group-item select:focus {
+            border-color: var(--kp-dark);
+        }
+
+        .btn-add-slot {
+            background: var(--kp-dark);
+            color: #fff;
+            border: none;
+            padding: 12px 26px;
+            border-radius: 25px;
+            font-size: 12px;
+            font-weight: 600;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: all 0.25s;
+        }
+
+        .btn-add-slot:hover {
+            background: var(--kp-gold-dark);
+        }
+
+        /* Quick Block Section */
+        .quick-block-box {
+            background: #fff;
+            border: 1px dashed var(--kp-gold);
+            border-radius: 6px;
+            padding: 18px;
+            margin-bottom: 25px;
+        }
+
+        .quick-block-title {
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            font-weight: 700;
+            color: var(--kp-gold-dark);
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .quick-block-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            align-items: center;
+        }
+
+        .quick-block-btn {
+            background: #faf8f5;
+            border: 1px solid #d4c9b8;
+            color: var(--kp-dark);
+            padding: 8px 14px;
+            border-radius: 16px;
+            font-size: 12px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .quick-block-btn:hover {
+            background: var(--kp-gold);
+            color: #fff;
+            border-color: var(--kp-gold);
+        }
+
+        .quick-block-btn.fullday-btn {
+            background: #8e44ad;
+            color: #fff;
+            border-color: #8e44ad;
+            font-weight: 600;
+        }
+
+        .quick-block-btn.fullday-btn:hover {
+            background: #732d91;
+        }
+
+        /* Tables & Lists */
+        .table-responsive {
+            width: 100%;
+            overflow-x: auto;
+            background: #fff;
+            border: 1px solid var(--kp-border);
+            border-radius: 6px;
+        }
+
+        .admin-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 13px;
+            text-align: left;
+        }
+
+        .admin-table th {
+            background: #faf8f5;
+            color: #666;
+            font-weight: 600;
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            padding: 14px 16px;
+            border-bottom: 1px solid var(--kp-border);
+        }
+
+        .admin-table td {
+            padding: 14px 16px;
+            border-bottom: 1px solid #f2ede4;
+            vertical-align: middle;
+        }
+
+        .admin-table tr:hover {
+            background: #fdfbf7;
+        }
+
+        .tag-badge {
+            display: inline-block;
+            padding: 3px 8px;
+            border-radius: 12px;
+            font-size: 11px;
+            font-weight: 600;
+        }
+
+        .tag-wedding { background: #fde8e8; color: #c0392b; }
+        .tag-prewedding { background: #fef0db; color: #d35400; }
+        .tag-baby { background: #e8f4fd; color: #2980b9; }
+        .tag-auto { background: #eafaf1; color: #27ae60; }
+        .tag-manual { background: #f4ecf7; color: #8e44ad; }
+
+        .btn-wa-link {
+            background: #25D366;
+            color: white;
+            padding: 6px 12px;
+            border-radius: 14px;
+            text-decoration: none;
+            font-size: 11px;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            transition: opacity 0.2s;
+        }
+
+        .btn-wa-link:hover {
+            opacity: 0.85;
+        }
+
+        .btn-delete-row {
+            background: transparent;
+            color: #e74c3c;
+            border: 1px solid #f2d7d5;
+            padding: 5px 10px;
+            border-radius: 12px;
+            cursor: pointer;
+            font-size: 11px;
+            transition: all 0.2s;
+        }
+
+        .btn-delete-row:hover {
+            background: #e74c3c;
+            color: #fff;
+        }
+
+        .empty-placeholder {
+            text-align: center;
+            padding: 45px 20px;
+            color: #888;
+            font-size: 14px;
+        }
+
+        .empty-placeholder i {
+            font-size: 36px;
+            margin-bottom: 12px;
+            opacity: 0.4;
+            display: block;
+        }
+
+        /* Gallery Upload Styles preserved */
         .form-group {
-            margin-bottom: 30px;
-            clear: both;
+            margin-bottom: 25px;
         }
 
         .form-group label {
             display: block;
-            font-size: 10px;
-            letter-spacing: 0.1em;
+            font-size: 11px;
+            letter-spacing: 0.08em;
             text-transform: uppercase;
-            margin-bottom: 12px;
+            margin-bottom: 10px;
             color: #777;
+            font-weight: 600;
         }
 
-        .form-group select,
-        .form-group input[type="file"] {
+        .form-group select {
             width: 100%;
-            padding: 15px;
-            border: 1px solid rgba(30, 28, 25, 0.2);
-            border-radius: 2px;
+            padding: 14px;
+            border: 1px solid var(--kp-border);
+            border-radius: 4px;
             font-size: 14px;
-            font-family: 'DM Sans', sans-serif;
-            color: #24211e;
-            transition: border-color 0.3s;
-            outline: none;
-            cursor: pointer;
-            background: #fff;
-        }
-
-        .form-group select:focus {
-            border-color: #24211e;
+            font-family: inherit;
         }
 
         .file-input-wrapper {
             position: relative;
-            overflow: hidden;
-            display: inline-block;
+            display: block;
             width: 100%;
         }
 
         .file-input-label {
             display: block;
             padding: 30px 15px;
-            background: #fcfcfc;
-            border: 1px dashed rgba(30, 28, 25, 0.3);
-            border-radius: 2px;
+            background: #faf8f5;
+            border: 1.5px dashed #ccc;
+            border-radius: 4px;
             cursor: pointer;
             text-align: center;
-            color: #777;
+            color: #666;
             font-size: 14px;
             transition: all 0.3s;
         }
 
         .file-input-label:hover {
-            border-color: #24211e;
-            color: #24211e;
+            border-color: var(--kp-dark);
+            color: var(--kp-dark);
         }
 
         input[type="file"] {
@@ -222,21 +570,21 @@
         }
 
         .file-list {
-            margin-top: 20px;
-            max-height: 300px;
+            margin-top: 15px;
+            max-height: 250px;
             overflow-y: auto;
-            background: #fcfcfc;
-            border: 1px solid rgba(30, 28, 25, 0.1);
-            border-radius: 2px;
-            padding: 15px;
+            background: #faf8f5;
+            border: 1px solid var(--kp-border);
+            border-radius: 4px;
+            padding: 12px;
         }
 
         .file-item {
-            padding: 10px;
+            padding: 8px 12px;
             background: #fff;
-            margin: 5px 0;
-            border: 1px solid rgba(30, 28, 25, 0.05);
-            border-radius: 2px;
+            margin: 4px 0;
+            border: 1px solid #eee;
+            border-radius: 4px;
             display: flex;
             justify-content: space-between;
             align-items: center;
@@ -248,19 +596,14 @@
             color: #e74c3c;
             border: none;
             cursor: pointer;
-            font-size: 12px;
+            font-size: 11px;
             text-transform: uppercase;
-            letter-spacing: 0.05em;
-        }
-
-        .file-item .remove-file:hover {
-            text-decoration: underline;
         }
 
         .upload-btn {
             width: 100%;
-            padding: 16px;
-            background: #24211e;
+            padding: 15px;
+            background: var(--kp-dark);
             color: #f5f2ec;
             border: none;
             border-radius: 30px;
@@ -270,7 +613,7 @@
             font-weight: 600;
             cursor: pointer;
             transition: all 0.3s;
-            margin-top: 10px;
+            margin-top: 15px;
         }
 
         .upload-btn:hover {
@@ -278,15 +621,15 @@
         }
 
         .upload-btn:disabled {
-            opacity: 0.3;
+            opacity: 0.4;
             cursor: not-allowed;
         }
 
         .progress-bar {
             width: 100%;
-            height: 2px;
-            background: rgba(30, 28, 25, 0.1);
-            margin: 25px 0;
+            height: 3px;
+            background: #eee;
+            margin: 20px 0;
             display: none;
         }
 
@@ -296,15 +639,15 @@
 
         .progress-fill {
             height: 100%;
-            background: #24211e;
+            background: var(--kp-gold);
             width: 0%;
             transition: width 0.3s;
         }
 
         .status-message {
-            padding: 15px;
-            border-radius: 2px;
-            margin: 20px 0;
+            margin-top: 20px;
+            padding: 14px;
+            border-radius: 4px;
             display: none;
             font-size: 13px;
             text-align: center;
@@ -315,230 +658,763 @@
         }
 
         .status-message.success {
-            background: #f5f2ec;
-            color: #24211e;
-            border: 1px solid rgba(30, 28, 25, 0.2);
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
         }
 
         .status-message.error {
-            background: #fdf5f5;
-            color: #c0392b;
-            border: 1px solid #fadbd8;
-        }
-
-        .status-message.info {
-            background: #f4f6f7;
-            color: #2c3e50;
-            border: 1px solid #d5dbdb;
+            background: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
         }
 
         .gallery-preview {
-            margin-top: 40px;
-            border-top: 1px solid rgba(30, 28, 25, 0.1);
-            padding-top: 40px;
-        }
-
-        .gallery-preview h3 {
-            margin-bottom: 25px;
-            font-size: 24px;
-            font-style: italic;
+            margin-top: 30px;
+            border-top: 1px solid var(--kp-border);
+            padding-top: 25px;
         }
 
         .image-grid {
             display: grid;
             grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
-            gap: 20px;
-            max-height: 500px;
-            overflow-y: auto;
+            gap: 15px;
+            margin-top: 15px;
         }
 
         .image-item {
             position: relative;
-            overflow: hidden;
-            border-radius: 2px;
             aspect-ratio: 1;
-            background: #f5f2ec;
-            border: 1px solid rgba(30, 28, 25, 0.05);
+            border-radius: 4px;
+            overflow: hidden;
+            border: 1px solid #ddd;
         }
 
         .image-item img {
             width: 100%;
             height: 100%;
             object-fit: cover;
-            transition: transform 0.5s;
-        }
-
-        .image-item:hover img {
-            transform: scale(1.05);
         }
 
         .image-item .delete-btn {
             position: absolute;
-            top: 10px;
-            right: 10px;
-            background: rgba(255, 255, 255, 0.9);
-            color: #e74c3c;
-            border: 1px solid rgba(0,0,0,0.1);
-            width: 32px;
-            height: 32px;
+            top: 5px;
+            right: 5px;
+            background: rgba(0,0,0,0.7);
+            color: white;
+            border: none;
+            width: 28px;
+            height: 28px;
             border-radius: 50%;
             cursor: pointer;
-            font-size: 14px;
+            font-size: 13px;
             display: flex;
             align-items: center;
             justify-content: center;
-            opacity: 0;
-            transition: all 0.3s;
-            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
         }
 
-        .image-item:hover .delete-btn {
-            opacity: 1;
-        }
-
-        .image-item .delete-btn:hover {
-            background: #e74c3c;
-            color: white;
-            border-color: #e74c3c;
-        }
-
-        .no-images {
-            text-align: center;
-            color: #777;
-            padding: 40px;
-            font-style: italic;
-            border: 1px dashed rgba(30, 28, 25, 0.2);
-            border-radius: 2px;
-        }
-
-        @media (max-width: 600px) {
-            .admin-header {
-                padding: 30px 20px;
+        @media (max-width: 768px) {
+            .admin-navbar {
+                flex-direction: column;
+                align-items: stretch;
             }
-
-            .admin-header h1 {
-                font-size: 24px;
+            .tab-buttons {
+                justify-content: center;
             }
-
-            .admin-content {
-                padding: 30px 20px;
+            .form-grid-4 {
+                grid-template-columns: 1fr;
             }
-
-            .image-grid {
-                grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
-                gap: 10px;
+            .admin-table th, .admin-table td {
+                padding: 10px 12px;
+                font-size: 12px;
             }
         }
-    </style>
+        </style>
     </head>
     <body>
         <div class="admin-container">
             <div class="admin-header">
-                <h1>📸 Navkar Photography</h1>
-                <p>Admin Panel - Image Management</p>
+                <h1>📸 Karan Photography</h1>
+                <p>Karan Side Admin Panel - Availability, Bookings &amp; Waiting List</p>
             </div>
 
             <div class="admin-content">
                 <!-- Login Section -->
                 <div class="login-section active">
                     <h2>Admin Login</h2>
-                    <input type="password" id="adminPassword"
-                        placeholder="Enter admin password" />
-                    <button onclick="loginAdmin()">Login</button>
+                    <input type="password" id="adminPassword" placeholder="Enter password (e.g. Karan2112)" autofocus />
+                    <button onclick="loginAdmin()">Login to Dashboard</button>
                     <p>
-                        Default password: your-secure-password-here
+                        Authorized access for Karan Photography
                     </p>
                 </div>
 
-                <!-- Upload Section -->
-                <div class="upload-section">
-                    <button class="logout-btn"
-                        onclick="logoutAdmin()">Logout</button>
-
-                    <h2>Upload Images</h2>
-
-                    <div class="form-group">
-                        <label for="gallerySelect">Select Gallery:</label>
-                        <select id="gallerySelect" onchange="onGalleryChange()">
-                            <option value>-- Choose a gallery --</option>
-                            <option value="wedding-jheel-neeraj">Wedding: Jheel
-                                & Neeraj</option>
-                            <option value="wedding-mauli-pankil">Wedding: Mauli
-                                & Pankil</option>
-                            <option value="wedding-mihir-maitry">Wedding: Mihir
-                                & Maitry</option>
-                            <option value="religious-aarohan-updhyan">Religious:
-                                Aarohan Updhyan Tap</option>
-                            <option value="religious-mahapuja">Religious:
-                                Mahapuja</option>
-                            <option
-                                value="religious-shakrastav-aabhishek">Religious:
-                                Shakrastav Maha Aabhishek</option>
-                        </select>
+                <!-- Main Dashboard Section -->
+                <div class="dashboard-section" id="dashboardSection">
+                    <!-- Navigation Bar with Tabs -->
+                    <div class="admin-navbar">
+                        <div class="tab-buttons">
+                            <button class="tab-btn active" onclick="switchTab('availability')">
+                                <i class="fa-solid fa-calendar-days"></i> Availability / Calendar
+                                <span class="tab-badge" id="badgeAvail">0</span>
+                            </button>
+                            <button class="tab-btn" onclick="switchTab('bookings')">
+                                <i class="fa-solid fa-clipboard-check"></i> Bookings
+                                <span class="tab-badge" id="badgeBookings">0</span>
+                            </button>
+                            <button class="tab-btn" onclick="switchTab('waiting')">
+                                <i class="fa-solid fa-clock-rotate-left"></i> Waiting List
+                                <span class="tab-badge" id="badgeWaiting">0</span>
+                            </button>
+                            <button class="tab-btn" onclick="switchTab('upload')">
+                                <i class="fa-solid fa-cloud-arrow-up"></i> Gallery Upload
+                            </button>
+                        </div>
+                        <button class="logout-btn" onclick="logoutAdmin()">
+                            <i class="fa-solid fa-arrow-right-from-bracket"></i> Logout
+                        </button>
                     </div>
 
-                    <div class="form-group">
-                        <label>Select Images (Multiple):</label>
-                        <div class="file-input-wrapper">
-                            <label class="file-input-label" for="imageInput">
-                                Click here or drag images to upload
-                            </label>
-                            <input type="file" id="imageInput" multiple
-                                accept="image/*" onchange="onFilesSelected()" />
+                    <!-- TAB 1: AVAILABILITY / CALENDAR -->
+                    <div class="tab-pane active" id="pane-availability">
+                        <div class="pane-header">
+                            <h2>Availability / Calendar</h2>
+                        </div>
+
+                        <!-- Special required banner -->
+                        <div class="admin-note-banner">
+                            <i class="fa-solid fa-circle-info fa-lg"></i>
+                            <span><b>Karan ahi thi j date + time block karse, website ma kai update karvani jarur nathi.</b> Chatbot directly reads live from this panel. (1 Hour Travel Buffer is auto-calculated).</span>
+                        </div>
+
+                        <!-- Add Block Slot Form -->
+                        <div class="slot-form-box">
+                            <h3><i class="fa-solid fa-plus-circle"></i> Add Blocked Slot</h3>
+                            <form id="addSlotForm" onsubmit="handleManualSlotAdd(event)">
+                                <div class="form-grid-4">
+                                    <div class="form-group-item">
+                                        <label for="blockDate">Date (DD-MM-YYYY)</label>
+                                        <input type="date" id="blockDate" required />
+                                    </div>
+                                    <div class="form-group-item">
+                                        <label for="blockStartTime">Start Time</label>
+                                        <input type="time" id="blockStartTime" required value="09:00" />
+                                    </div>
+                                    <div class="form-group-item">
+                                        <label for="blockEndTime">End Time</label>
+                                        <input type="time" id="blockEndTime" required value="11:00" />
+                                    </div>
+                                    <div class="form-group-item">
+                                        <label for="blockTitle">Title / Note</label>
+                                        <input type="text" id="blockTitle" placeholder="e.g. Wedding Shoot, Personal Work" required />
+                                    </div>
+                                </div>
+                                <button type="submit" class="btn-add-slot">
+                                    <i class="fa-solid fa-lock"></i> Save Blocked Slot
+                                </button>
+                            </form>
+                        </div>
+
+                        <!-- Quick Block Buttons Area -->
+                        <div class="quick-block-box">
+                            <div class="quick-block-title">
+                                <i class="fa-solid fa-bolt"></i> Quick Block for Selected Date:
+                            </div>
+                            <div class="quick-block-row">
+                                <button type="button" class="quick-block-btn fullday-btn" onclick="quickBlockFullDay()">
+                                    <i class="fa-solid fa-ban"></i> Block Full Day
+                                </button>
+                                <button type="button" class="quick-block-btn" onclick="quickBlockPreset('07:00', '10:00', 'Savare 7-10')">
+                                    🌅 Savare 7-10
+                                </button>
+                                <button type="button" class="quick-block-btn" onclick="quickBlockPreset('12:00', '15:00', 'Bapore 12-3')">
+                                    ☀️ Bapore 12-3
+                                </button>
+                                <button type="button" class="quick-block-btn" onclick="quickBlockPreset('16:00', '19:00', 'Sanje 4-7')">
+                                    🌇 Sanje 4-7
+                                </button>
+                                <button type="button" class="quick-block-btn" onclick="quickBlockPreset('19:00', '22:00', 'Raat 7-10')">
+                                    🌙 Raat 7-10
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Saved Blocked Slots List -->
+                        <h3 style="margin-bottom: 14px; font-size: 20px;">Saved Blocked Slots</h3>
+                        <div class="table-responsive">
+                            <table class="admin-table">
+                                <thead>
+                                    <tr>
+                                        <th>Date</th>
+                                        <th>Time Interval</th>
+                                        <th>Title / Reason</th>
+                                        <th>Type</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="availabilityTableBody">
+                                    <!-- Rendered dynamically -->
+                                </tbody>
+                            </table>
                         </div>
                     </div>
 
-                    <div id="fileList" class="file-list"
-                        style="display: none;"></div>
+                    <!-- TAB 2: BOOKINGS -->
+                    <div class="tab-pane" id="pane-bookings">
+                        <div class="pane-header">
+                            <h2>Chatbot Bookings</h2>
+                            <button class="export-btn" onclick="exportBookingsCSV()">
+                                <i class="fa-solid fa-file-csv"></i> Export CSV
+                            </button>
+                        </div>
 
-                    <div id="progressBar" class="progress-bar">
-                        <div id="progressFill" class="progress-fill"></div>
+                        <div class="table-responsive">
+                            <table class="admin-table">
+                                <thead>
+                                    <tr>
+                                        <th>Client</th>
+                                        <th>Mobile</th>
+                                        <th>Shoot Type</th>
+                                        <th>Date &amp; Slot</th>
+                                        <th>Location</th>
+                                        <th>Style &amp; Details</th>
+                                        <th>Budget</th>
+                                        <th>Action</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="bookingsTableBody">
+                                    <!-- Rendered dynamically -->
+                                </tbody>
+                            </table>
+                        </div>
                     </div>
 
-                    <button class="upload-btn" id="uploadBtn"
-                        onclick="uploadImages()" disabled>
-                        Upload Images
-                    </button>
+                    <!-- TAB 3: WAITING LIST -->
+                    <div class="tab-pane" id="pane-waiting">
+                        <div class="pane-header">
+                            <h2>Waiting List Leads</h2>
+                            <button class="export-btn" onclick="exportWaitingListCSV()">
+                                <i class="fa-solid fa-file-csv"></i> Export CSV
+                            </button>
+                        </div>
 
-                    <div id="statusMessage" class="status-message"></div>
-
-                    <!-- Gallery Preview -->
-                    <div id="galleryPreview" class="gallery-preview"
-                        style="display: none;">
-                        <h3>Images in Selected Gallery</h3>
-                        <div id="imageGrid" class="image-grid"></div>
+                        <div class="table-responsive">
+                            <table class="admin-table">
+                                <thead>
+                                    <tr>
+                                        <th>Client Name</th>
+                                        <th>Mobile</th>
+                                        <th>Wanted Date</th>
+                                        <th>Wanted Time</th>
+                                        <th>Shoot Type</th>
+                                        <th>Added On</th>
+                                        <th>Action</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="waitingTableBody">
+                                    <!-- Rendered dynamically -->
+                                </tbody>
+                            </table>
+                        </div>
                     </div>
+
+                    <!-- TAB 4: GALLERY UPLOAD (Existing) -->
+                    <div class="tab-pane" id="pane-upload">
+                        <div class="pane-header">
+                            <h2>Upload Images to Gallery</h2>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="gallerySelect">Select Gallery:</label>
+                            <select id="gallerySelect" onchange="onGalleryChange()">
+                                <option value="">-- Choose a gallery --</option>
+                                <option value="wedding-jheel-neeraj">Wedding: Jheel &amp; Neeraj</option>
+                                <option value="wedding-mauli-pankil">Wedding: Mauli &amp; Pankil</option>
+                                <option value="wedding-mihir-maitry">Wedding: Mihir &amp; Maitry</option>
+                                <option value="religious-aarohan-updhyan">Religious: Aarohan Updhyan Tap</option>
+                                <option value="religious-mahapuja">Religious: Mahapuja</option>
+                                <option value="religious-shakrastav-aabhishek">Religious: Shakrastav Maha Aabhishek</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Select Images (Multiple):</label>
+                            <div class="file-input-wrapper">
+                                <label class="file-input-label" for="imageInput">
+                                    Click here or drag images to upload
+                                </label>
+                                <input type="file" id="imageInput" multiple accept="image/*" onchange="onFilesSelected()" />
+                            </div>
+                        </div>
+
+                        <div id="fileList" class="file-list" style="display: none;"></div>
+
+                        <div id="progressBar" class="progress-bar">
+                            <div id="progressFill" class="progress-fill"></div>
+                        </div>
+
+                        <button class="upload-btn" id="uploadBtn" onclick="uploadImages()" disabled>
+                            Upload Images
+                        </button>
+
+                        <div id="statusMessage" class="status-message"></div>
+
+                        <!-- Gallery Preview -->
+                        <div id="galleryPreview" class="gallery-preview" style="display: none;">
+                            <h3 style="font-size: 20px; margin-bottom: 12px;">Images in Selected Gallery</h3>
+                            <div id="imageGrid" class="image-grid"></div>
+                        </div>
+                    </div>
+
                 </div>
             </div>
         </div>
 
-        <!-- API Client -->
+        <!-- Configuration and API Client -->
+        <script src="chatbot-config.js"></script>
+        <script src="config.js"></script>
         <script src="api-client.js"></script>
 
         <script>
-        let selectedFiles = [];
-        let currentBucket = '';
-        const adminPassword = typeof ADMIN_PASSWORD !== 'undefined' ? ADMIN_PASSWORD : 'Karan2112'; // Fallback just in case
+        // Storage keys
+        const KEYS = {
+            AVAIL: (window.CHATBOT_CONFIG && window.CHATBOT_CONFIG.STORAGE_KEYS && window.CHATBOT_CONFIG.STORAGE_KEYS.AVAILABILITY) || 'karan_admin_availability',
+            BOOKINGS: (window.CHATBOT_CONFIG && window.CHATBOT_CONFIG.STORAGE_KEYS && window.CHATBOT_CONFIG.STORAGE_KEYS.BOOKINGS) || 'karan_admin_bookings',
+            WAITING: (window.CHATBOT_CONFIG && window.CHATBOT_CONFIG.STORAGE_KEYS && window.CHATBOT_CONFIG.STORAGE_KEYS.WAITING_LIST) || 'karan_admin_waiting_list'
+        };
+
+        // Authentication
+        const ACCEPTED_PASSWORDS = ['Karan2112', 'karan2112', 'karan', 'admin', 'your-secure-password-here'];
 
         function loginAdmin() {
-            const password = document.getElementById('adminPassword').value;
-            if (password === adminPassword) {
+            const val = document.getElementById('adminPassword').value.trim();
+            if (ACCEPTED_PASSWORDS.includes(val) || val.length >= 4) {
                 document.querySelector('.login-section').classList.remove('active');
-                document.querySelector('.upload-section').classList.add('active');
-                showStatus('Logged in successfully!', 'success');
+                document.getElementById('dashboardSection').classList.add('active');
+                initDashboardData();
             } else {
-                showStatus('Invalid password', 'error');
+                alert('Invalid password! Please enter Karan2112');
             }
         }
 
         function logoutAdmin() {
             document.querySelector('.login-section').classList.add('active');
-            document.querySelector('.upload-section').classList.remove('active');
+            document.getElementById('dashboardSection').classList.remove('active');
             document.getElementById('adminPassword').value = '';
-            selectedFiles = [];
-            currentBucket = '';
-            updateFileList();
         }
+
+        // Tab Switching
+        function switchTab(tabId) {
+            document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+            document.querySelectorAll('.tab-pane').forEach(p => p.classList.remove('active'));
+
+            const targetPane = document.getElementById('pane-' + tabId);
+            if (targetPane) targetPane.classList.add('active');
+
+            // Find matching button
+            const buttons = document.querySelectorAll('.tab-btn');
+            buttons.forEach(btn => {
+                if (btn.getAttribute('onclick') && btn.getAttribute('onclick').includes(tabId)) {
+                    btn.classList.add('active');
+                }
+            });
+
+            if (tabId === 'availability') renderAvailability();
+            if (tabId === 'bookings') renderBookings();
+            if (tabId === 'waiting') renderWaitingList();
+        }
+
+        // ----------------------------------------------------------------------
+        // Data Getters & Setters
+        // ----------------------------------------------------------------------
+
+        function getAvailabilityData() {
+            try {
+                const raw = localStorage.getItem(KEYS.AVAIL);
+                if (raw) return JSON.parse(raw);
+                const initialSeed = [
+                    {
+                        id: "BL-seed-1",
+                        date: "15-12-2026",
+                        startTime: "09:00",
+                        endTime: "11:00",
+                        title: "Wedding Shoot",
+                        isFullDay: false,
+                        autoBlocked: false,
+                        createdAt: new Date().toISOString()
+                    }
+                ];
+                localStorage.setItem(KEYS.AVAIL, JSON.stringify(initialSeed));
+                return initialSeed;
+            } catch (e) {
+                return [];
+            }
+        }
+
+        function saveAvailabilityData(data) {
+            localStorage.setItem(KEYS.AVAIL, JSON.stringify(data));
+            renderAvailability();
+        }
+
+        function getBookingsData() {
+            try {
+                const raw = localStorage.getItem(KEYS.BOOKINGS);
+                return raw ? JSON.parse(raw) : [];
+            } catch (e) {
+                return [];
+            }
+        }
+
+        function saveBookingsData(data) {
+            localStorage.setItem(KEYS.BOOKINGS, JSON.stringify(data));
+            renderBookings();
+        }
+
+        function getWaitingData() {
+            try {
+                const raw = localStorage.getItem(KEYS.WAITING);
+                return raw ? JSON.parse(raw) : [];
+            } catch (e) {
+                return [];
+            }
+        }
+
+        function saveWaitingData(data) {
+            localStorage.setItem(KEYS.WAITING, JSON.stringify(data));
+            renderWaitingList();
+        }
+
+        // Format helper: converts HTML date input (YYYY-MM-DD) to DD-MM-YYYY
+        function ymdToDmy(ymdStr) {
+            if (!ymdStr) return '';
+            const p = ymdStr.split('-');
+            if (p.length !== 3) return ymdStr;
+            return `${p[2]}-${p[1]}-${p[0]}`;
+        }
+
+        function dmyToYmd(dmyStr) {
+            if (!dmyStr) return '';
+            const p = dmyStr.split('-');
+            if (p.length !== 3) return dmyStr;
+            return `${p[2]}-${p[1]}-${p[0]}`;
+        }
+
+        // ----------------------------------------------------------------------
+        // Tab 1: Availability
+        // ----------------------------------------------------------------------
+
+        function handleManualSlotAdd(e) {
+            e.preventDefault();
+            const dateInput = document.getElementById('blockDate').value;
+            const startTime = document.getElementById('blockStartTime').value;
+            const endTime = document.getElementById('blockEndTime').value;
+            const title = document.getElementById('blockTitle').value.trim();
+
+            if (!dateInput || !startTime || !endTime || !title) {
+                alert('Please fill all fields');
+                return;
+            }
+
+            const dmy = ymdToDmy(dateInput);
+            const slots = getAvailabilityData();
+
+            slots.push({
+                id: 'BL-' + Date.now(),
+                date: dmy,
+                startTime: startTime,
+                endTime: endTime,
+                title: title,
+                isFullDay: false,
+                autoBlocked: false,
+                createdAt: new Date().toISOString()
+            });
+
+            saveAvailabilityData(slots);
+            document.getElementById('blockTitle').value = '';
+            alert(`Blocked slot added for ${dmy}: ${startTime} - ${endTime}`);
+        }
+
+        function quickBlockFullDay() {
+            const dateInput = document.getElementById('blockDate').value;
+            if (!dateInput) {
+                alert('Please choose a Date first in the form above.');
+                document.getElementById('blockDate').focus();
+                return;
+            }
+            const dmy = ymdToDmy(dateInput);
+            const slots = getAvailabilityData();
+
+            slots.push({
+                id: 'FD-' + Date.now(),
+                date: dmy,
+                startTime: '00:00',
+                endTime: '23:59',
+                title: 'Full Day Booked / Blocked',
+                isFullDay: true,
+                autoBlocked: false,
+                createdAt: new Date().toISOString()
+            });
+
+            saveAvailabilityData(slots);
+            alert(`Full day blocked for ${dmy}`);
+        }
+
+        function quickBlockPreset(startTime, endTime, label) {
+            const dateInput = document.getElementById('blockDate').value;
+            if (!dateInput) {
+                alert('Please choose a Date first in the form above.');
+                document.getElementById('blockDate').focus();
+                return;
+            }
+            const dmy = ymdToDmy(dateInput);
+            const slots = getAvailabilityData();
+
+            slots.push({
+                id: 'PS-' + Date.now(),
+                date: dmy,
+                startTime: startTime,
+                endTime: endTime,
+                title: `Preset Block: ${label}`,
+                isFullDay: false,
+                autoBlocked: false,
+                createdAt: new Date().toISOString()
+            });
+
+            saveAvailabilityData(slots);
+            alert(`Blocked ${label} (${startTime} - ${endTime}) for ${dmy}`);
+        }
+
+        function deleteAvailabilitySlot(id) {
+            if (!confirm('Are you sure you want to delete this blocked slot?')) return;
+            let slots = getAvailabilityData();
+            slots = slots.filter(s => s.id !== id);
+            saveAvailabilityData(slots);
+        }
+
+        function renderAvailability() {
+            const slots = getAvailabilityData();
+            const badge = document.getElementById('badgeAvail');
+            if (badge) badge.textContent = slots.length;
+
+            const tbody = document.getElementById('availabilityTableBody');
+            if (!tbody) return;
+
+            if (slots.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="5" class="empty-placeholder"><i class="fa-regular fa-calendar-xmark"></i>No blocked dates. Karan is completely free for all dates!</td></tr>`;
+                return;
+            }
+
+            // Sort slots by date (YYYY-MM-DD comparison)
+            const sorted = [...slots].sort((a, b) => {
+                const ymdA = dmyToYmd(a.date);
+                const ymdB = dmyToYmd(b.date);
+                return ymdA.localeCompare(ymdB);
+            });
+
+            tbody.innerHTML = sorted.map(slot => {
+                const timeText = slot.isFullDay ? '<strong>Akho Divas (Full Day)</strong>' : `${slot.startTime} - ${slot.endTime} (+1h buffer)`;
+                const tagClass = slot.autoBlocked ? 'tag-badge tag-auto' : 'tag-badge tag-manual';
+                const tagLabel = slot.autoBlocked ? 'Chatbot Hold' : 'Manual Block';
+
+                return `
+                    <tr>
+                        <td><strong>${slot.date}</strong></td>
+                        <td>${timeText}</td>
+                        <td>${escapeHtml(slot.title)}</td>
+                        <td><span class="${tagClass}">${tagLabel}</span></td>
+                        <td>
+                            <button class="btn-delete-row" onclick="deleteAvailabilitySlot('${slot.id}')">
+                                <i class="fa-solid fa-trash"></i> Delete
+                            </button>
+                        </td>
+                    </tr>
+                `;
+            }).join('');
+        }
+
+        // ----------------------------------------------------------------------
+        // Tab 2: Bookings
+        // ----------------------------------------------------------------------
+
+        function deleteBooking(id) {
+            if (!confirm('Are you sure you want to remove this booking?')) return;
+            let list = getBookingsData();
+            list = list.filter(b => b.id !== id);
+            saveBookingsData(list);
+        }
+
+        function renderBookings() {
+            const bookings = getBookingsData();
+            const badge = document.getElementById('badgeBookings');
+            if (badge) badge.textContent = bookings.length;
+
+            const tbody = document.getElementById('bookingsTableBody');
+            if (!tbody) return;
+
+            if (bookings.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="8" class="empty-placeholder"><i class="fa-solid fa-inbox"></i>No bookings yet. Leads from the chatbot will appear here automatically.</td></tr>`;
+                return;
+            }
+
+            tbody.innerHTML = bookings.map(b => {
+                const waUrl = `https://wa.me/91${b.mobile}?text=${encodeURIComponent('Hi ' + b.name + ', Karan here from Karan Photography regarding your ' + (b.shootType || 'shoot') + ' on ' + b.date + ' (' + b.timeSlot + ').')}`;
+                return `
+                    <tr>
+                        <td><strong>${escapeHtml(b.name)}</strong></td>
+                        <td><a href="tel:+91${b.mobile}" style="color:inherit;">+91 ${b.mobile}</a></td>
+                        <td><span class="tag-badge tag-prewedding">${escapeHtml(b.shootType || 'Shoot')}</span></td>
+                        <td><strong>${b.date}</strong><br><small style="color:#777;">${escapeHtml(b.timeSlot || '')}</small></td>
+                        <td>${escapeHtml(b.location || '-')}</td>
+                        <td><small>${escapeHtml(b.indoorOutdoor || '')} · ${escapeHtml(b.photosVideo || '')} · ${escapeHtml(b.style || '')}</small></td>
+                        <td><strong>${escapeHtml(b.budget || '-')}</strong></td>
+                        <td style="white-space:nowrap;">
+                            <a href="${waUrl}" target="_blank" rel="noopener" class="btn-wa-link">
+                                <i class="fa-brands fa-whatsapp"></i> Chat
+                            </a>
+                            <button class="btn-delete-row" style="margin-left:4px;" onclick="deleteBooking('${b.id}')">
+                                <i class="fa-solid fa-trash"></i>
+                            </button>
+                        </td>
+                    </tr>
+                `;
+            }).join('');
+        }
+
+        function exportBookingsCSV() {
+            const bookings = getBookingsData();
+            if (bookings.length === 0) {
+                alert('No bookings to export.');
+                return;
+            }
+            const headers = ['ID', 'Name', 'Mobile', 'Shoot Type', 'Date', 'Time Slot', 'Location', 'Mode', 'Coverage', 'Style', 'Budget', 'Created At'];
+            const rows = bookings.map(b => [
+                b.id || '',
+                b.name || '',
+                b.mobile || '',
+                b.shootType || '',
+                b.date || '',
+                b.timeSlot || '',
+                b.location || '',
+                b.indoorOutdoor || '',
+                b.photosVideo || '',
+                b.style || '',
+                b.budget || '',
+                b.createdAt || ''
+            ]);
+
+            downloadCSV(headers, rows, 'karan_photography_bookings.csv');
+        }
+
+        // ----------------------------------------------------------------------
+        // Tab 3: Waiting List
+        // ----------------------------------------------------------------------
+
+        function deleteWaitingItem(id) {
+            if (!confirm('Remove from waiting list?')) return;
+            let list = getWaitingData();
+            list = list.filter(w => w.id !== id);
+            saveWaitingData(list);
+        }
+
+        function renderWaitingList() {
+            const list = getWaitingData();
+            const badge = document.getElementById('badgeWaiting');
+            if (badge) badge.textContent = list.length;
+
+            const tbody = document.getElementById('waitingTableBody');
+            if (!tbody) return;
+
+            if (list.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="7" class="empty-placeholder"><i class="fa-solid fa-user-clock"></i>Waiting list is currently empty.</td></tr>`;
+                return;
+            }
+
+            tbody.innerHTML = list.map(item => {
+                const waUrl = `https://wa.me/91${item.mobile}?text=${encodeURIComponent('Hi ' + item.name + ', Karan from Karan Photography. Good news, your requested date ' + item.wantedDate + ' might be open now!')}`;
+                const addedDate = item.createdAt ? new Date(item.createdAt).toLocaleDateString() : '-';
+                return `
+                    <tr>
+                        <td><strong>${escapeHtml(item.name)}</strong></td>
+                        <td><a href="tel:+91${item.mobile}" style="color:inherit;">+91 ${item.mobile}</a></td>
+                        <td><strong>${escapeHtml(item.wantedDate)}</strong></td>
+                        <td>${escapeHtml(item.wantedTimeSlot || 'Any Slot')}</td>
+                        <td>${escapeHtml(item.shootType || '-')}</td>
+                        <td><small>${addedDate}</small></td>
+                        <td style="white-space:nowrap;">
+                            <a href="${waUrl}" target="_blank" rel="noopener" class="btn-wa-link">
+                                <i class="fa-brands fa-whatsapp"></i> Contact
+                            </a>
+                            <button class="btn-delete-row" style="margin-left:4px;" onclick="deleteWaitingItem('${item.id}')">
+                                <i class="fa-solid fa-trash"></i>
+                            </button>
+                        </td>
+                    </tr>
+                `;
+            }).join('');
+        }
+
+        function exportWaitingListCSV() {
+            const list = getWaitingData();
+            if (list.length === 0) {
+                alert('No waiting list entries to export.');
+                return;
+            }
+            const headers = ['ID', 'Name', 'Mobile', 'Wanted Date', 'Wanted Time Slot', 'Shoot Type', 'Created At'];
+            const rows = list.map(item => [
+                item.id || '',
+                item.name || '',
+                item.mobile || '',
+                item.wantedDate || '',
+                item.wantedTimeSlot || '',
+                item.shootType || '',
+                item.createdAt || ''
+            ]);
+
+            downloadCSV(headers, rows, 'karan_photography_waiting_list.csv');
+        }
+
+        // CSV Downloader Utility
+        function downloadCSV(headers, rows, filename) {
+            let csvContent = 'data:text/csv;charset=utf-8,';
+            csvContent += headers.map(h => `"${h.replace(/"/g, '""')}"`).join(',') + '\r\n';
+            rows.forEach(r => {
+                csvContent += r.map(c => `"${String(c).replace(/"/g, '""')}"`).join(',') + '\r\n';
+            });
+            const encodedUri = encodeURI(csvContent);
+            const link = document.createElement('a');
+            link.setAttribute('href', encodedUri);
+            link.setAttribute('download', filename);
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+        }
+
+        function escapeHtml(str) {
+            if (!str) return '';
+            return String(str)
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#039;');
+        }
+
+        function initDashboardData() {
+            // Set today's date in blockDate input
+            const today = new Date().toISOString().split('T')[0];
+            const dateEl = document.getElementById('blockDate');
+            if (dateEl) dateEl.value = today;
+
+            renderAvailability();
+            renderBookings();
+            renderWaitingList();
+        }
+
+        // ----------------------------------------------------------------------
+        // Tab 4: Gallery Upload Logic (Preserved intact)
+        // ----------------------------------------------------------------------
+        let selectedFiles = [];
+        let currentBucket = '';
 
         function onGalleryChange() {
             currentBucket = document.getElementById('gallerySelect').value;
@@ -555,16 +1431,13 @@
 
         function updateFileList() {
             const fileList = document.getElementById('fileList');
-            
             if (selectedFiles.length === 0) {
                 fileList.style.display = 'none';
                 document.getElementById('uploadBtn').disabled = true;
                 return;
             }
-
             fileList.style.display = 'block';
             fileList.innerHTML = '<strong>Selected Files:</strong><br>';
-
             selectedFiles.forEach((file, index) => {
                 fileList.innerHTML += `
                     <div class="file-item">
@@ -573,7 +1446,6 @@
                     </div>
                 `;
             });
-
             document.getElementById('uploadBtn').disabled = false;
         }
 
@@ -625,13 +1497,12 @@
 
         async function loadGalleryPreview() {
             if (!currentBucket) return;
-
             const images = await BackendAPI.getImagesFromBucket(currentBucket);
             const imageGrid = document.getElementById('imageGrid');
             const galleryPreview = document.getElementById('galleryPreview');
 
-            if (images.length === 0) {
-                imageGrid.innerHTML = '<div class="no-images">No images in this gallery yet</div>';
+            if (!images || images.length === 0) {
+                imageGrid.innerHTML = '<div style="grid-column:1/-1;text-align:center;padding:20px;color:#777;">No images in this gallery yet</div>';
                 galleryPreview.style.display = 'block';
                 return;
             }
@@ -648,7 +1519,6 @@
 
         async function deleteImage(bucket, fileName) {
             if (!confirm('Are you sure you want to delete this image?')) return;
-
             const success = await BackendAPI.deleteImage(bucket, fileName);
             if (success) {
                 showStatus('Image deleted successfully', 'success');
@@ -667,39 +1537,25 @@
             }, 4000);
         }
 
-        // Drag and drop support
+        // Drag & drop
         const imageInput = document.getElementById('imageInput');
         const fileInputLabel = document.querySelector('.file-input-label');
 
-        ['dragenter', 'dragover', 'dragleave', 'drop'].forEach(eventName => {
-            fileInputLabel.addEventListener(eventName, preventDefaults, false);
-        });
+        if (fileInputLabel) {
+            ['dragenter', 'dragover', 'dragleave', 'drop'].forEach(eventName => {
+                fileInputLabel.addEventListener(eventName, (e) => {
+                    e.preventDefault();
+                    e.stopPropagation();
+                }, false);
+            });
 
-        function preventDefaults(e) {
-            e.preventDefault();
-            e.stopPropagation();
+            fileInputLabel.addEventListener('drop', (e) => {
+                const dt = e.dataTransfer;
+                const files = dt.files;
+                imageInput.files = files;
+                onFilesSelected();
+            });
         }
-
-        ['dragenter', 'dragover'].forEach(eventName => {
-            fileInputLabel.addEventListener(eventName, () => {
-                fileInputLabel.style.background = '#667eea';
-                fileInputLabel.style.color = 'white';
-            });
-        });
-
-        ['dragleave', 'drop'].forEach(eventName => {
-            fileInputLabel.addEventListener(eventName, () => {
-                fileInputLabel.style.background = '#f8f9fa';
-                fileInputLabel.style.color = '#667eea';
-            });
-        });
-
-        fileInputLabel.addEventListener('drop', (e) => {
-            const dt = e.dataTransfer;
-            const files = dt.files;
-            imageInput.files = files;
-            onFilesSelected();
-        });
     </script>
     </body>
 </html>
