@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Karan Photography - AI Chatbot Styles
+   Navkar Photography - AI Chatbot Styles
    Website Theme: Elegant Warm Ivory (#f5f2ec) & Obsidian (#24211e) with Gold Accents
    Fully Responsive & Overflow-Safe Across Desktop, Tablet & Small Mobile
    ========================================================================== */
@@ -245,7 +245,8 @@ body.menu-open .kp-chat-window {
 .kp-chat-avatar-img {
   width: 100%;
   height: 100%;
-  object-fit: cover;
+  object-fit: contain;
+  padding: 5px;
   border-radius: 50%;
 }
 
