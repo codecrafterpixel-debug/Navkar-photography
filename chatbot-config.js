@@ -1,79 +1,67 @@
-// Karan Photography Chatbot Configuration
-// Karan can update WhatsApp Number, Display Number, Package Prices, and Messages here.
+// Navkar Photography Chatbot Configuration
+// Update WhatsApp Numbers, Display Numbers, Studio Location, Package Prices, and Options here.
 
 const CHATBOT_CONFIG = {
-  PHOTOGRAPHER_NAME: "Karan Photography",
+  PHOTOGRAPHER_NAME: "Navkar Photography",
   LOCATION: "Ahmedabad, Gujarat",
-  WHATSAPP_NUMBER: "916355859969",
-  DISPLAY_NUMBER: "+91 6355 859 969",
-  AVAILABILITY_SOURCE: "Admin Panel",
+  STUDIO_ADDRESS: "8, Tarak Kunj Society, Nr. Vijaynagar Crossing Road, Naranpura, Ahmedabad",
+  WHATSAPP_NUMBER: "917433067057",
+  DISPLAY_NUMBER: "+91 74330 67057",
+  SECONDARY_WHATSAPP_NUMBER: "919825698345",
+  SECONDARY_DISPLAY_NUMBER: "+91 98256 98345",
   TIMEZONE: "Asia/Kolkata",
-  BUFFER_HOURS: 1, // 1 Hour Buffer Time after every event for travel
 
   // Packages display text
-  PACKAGE_TEXT: "Wedding - Starting ₹25,000 | Pre-Wedding - Starting ₹15,000 | Baby Shoot - Starting ₹7,000 | Portfolio - Starting ₹5,000 | Event - Starting ₹8,000 | Final price shoot details par depend karse",
+  PACKAGE_TEXT: "Wedding - Starting ₹25,000 | Pre-Wedding - Starting ₹15,000 | Religious Event - Starting ₹8,000 | Engagement / Reception - Starting ₹12,000 | Family / Other Event - Starting ₹8,000 | Final price depends on event details & requirements.",
 
   PACKAGES: [
     { name: "Wedding", price: "Starting ₹25,000" },
     { name: "Pre-Wedding", price: "Starting ₹15,000" },
-    { name: "Baby Shoot", price: "Starting ₹7,000" },
-    { name: "Portfolio", price: "Starting ₹5,000" },
-    { name: "Event", price: "Starting ₹8,000" }
+    { name: "Religious Event", price: "Starting ₹8,000" },
+    { name: "Engagement / Reception", price: "Starting ₹12,000" },
+    { name: "Family / Other Event", price: "Starting ₹8,000" }
   ],
 
-  // Defined Time Slots (24-hour format)
-  TIME_SLOTS: [
-    { id: "morning", label: "🌅 Savare 7-10", start: "07:00", end: "10:00", startMinutes: 420, endMinutes: 600 },
-    { id: "afternoon", label: "☀️ Bapore 12-3", start: "12:00", end: "15:00", startMinutes: 720, endMinutes: 900 },
-    { id: "evening", label: "🌇 Sanje 4-7", start: "16:00", end: "19:00", startMinutes: 960, endMinutes: 1140 },
-    { id: "night", label: "🌙 Raat 7-10", start: "19:00", end: "22:00", startMinutes: 1140, endMinutes: 1320 }
+  // Event Types
+  EVENT_TYPES: [
+    { id: "wedding", label: { en: "📸 Wedding", hi: "📸 शादी (Wedding)", gu: "📸 લગ્ન (Wedding)" } },
+    { id: "pre_wedding", label: { en: "💍 Pre-Wedding", hi: "💍 प्री-वेडिंग", gu: "💍 પ્રી-વેડિંગ" } },
+    { id: "religious", label: { en: "🙏 Religious Event", hi: "🙏 धार्मिक कार्यक्रम", gu: "🙏 ધાર્મિક પ્રસંગ" } },
+    { id: "engagement_reception", label: { en: "✨ Engagement / Reception", hi: "✨ सगाई / रिसेप्शन", gu: "✨ સગાઈ / રિસેપ્શન" } },
+    { id: "birthday_family", label: { en: "🎂 Birthday / Family Event", hi: "🎂 जन्मदिन / पारिवारिक कार्यक्रम", gu: "🎂 જન્મદિવસ / કૌટુંબિક પ્રસંગ" } },
+    { id: "other", label: { en: "🎉 Other Event", hi: "🎉 अन्य इवेंट", gu: "🎉 અન્ય પ્રસંગ" } }
   ],
 
-  // Shoot Types
-  SHOOT_TYPES: [
-    { id: "wedding", label: "📸 Wedding" },
-    { id: "pre_wedding", label: "💍 Pre-Wedding" },
-    { id: "baby_family", label: "👶 Baby / Family" },
-    { id: "portfolio_model", label: "💼 Portfolio / Model" },
-    { id: "birthday_event", label: "🎂 Birthday / Event" },
-    { id: "product_business", label: "🛍 Product / Business" }
+  // Event Timings Options
+  TIMING_OPTIONS: [
+    { id: "morning", label: { en: "🌅 Morning (7 AM - 12 PM)", hi: "🌅 सुबह (7 AM - 12 PM)", gu: "🌅 સવાર (7 AM - 12 PM)" } },
+    { id: "evening", label: { en: "🌇 Evening (4 PM - 8 PM)", hi: "🌇 शाम (4 PM - 8 PM)", gu: "🌇 સાંજ (4 PM - 8 PM)" } },
+    { id: "full_day", label: { en: "📅 Full Day Event", hi: "📅 पूरा दिन (Full Day)", gu: "📅 આખો દિવસ (Full Day)" } }
   ],
 
-  // Shoot Modes (Indoor/Outdoor/Studio)
-  SHOOT_MODES: [
-    { id: "indoor", label: "Indoor" },
-    { id: "outdoor", label: "Outdoor" },
-    { id: "studio", label: "Studio" }
+  // Preferred Time to Connect / Discuss
+  PREFERRED_TIME_OPTIONS: [
+    { id: "pref_morning", label: { en: "🌤 Morning (10 AM - 1 PM)", hi: "🌤 सुबह (10 AM - 1 PM)", gu: "🌤 સવાર (10 AM - 1 PM)" } },
+    { id: "pref_afternoon", label: { en: "☀️ Afternoon (1 PM - 5 PM)", hi: "☀️ दोपहर (1 PM - 5 PM)", gu: "☀️ બપોર (1 PM - 5 PM)" } },
+    { id: "pref_evening", label: { en: "🌆 Evening (5 PM - 8 PM)", hi: "🌆 शाम (5 PM - 8 PM)", gu: "🌆 સાંજ (5 PM - 8 PM)" } },
+    { id: "pref_anytime", label: { en: "🕒 Anytime", hi: "🕒 कभी भी", gu: "🕒 ગમે ત્યારે" } }
   ],
 
-  // Coverage
-  COVERAGE_OPTIONS: [
-    { id: "photos_only", label: "📸 Photos Only" },
-    { id: "photos_video", label: "🎥 Photos + Video" },
-    { id: "video_only", label: "🎬 Video Only" }
-  ],
-
-  // Styles
-  STYLE_OPTIONS: [
-    { id: "cinematic", label: "Cinematic" },
-    { id: "traditional", label: "Traditional" },
-    { id: "candid", label: "Candid / Natural" },
-    { id: "trendy_reels", label: "Reels / Trendy" }
-  ],
-
-  // Budget
+  // Preferred Budget Options
   BUDGET_OPTIONS: [
-    { id: "5k_10k", label: "5k-10k" },
-    { id: "10k_25k", label: "10k-25k" },
-    { id: "25k_50k", label: "25k-50k" },
-    { id: "50k_plus", label: "50k+" }
+    { id: "10k_25k", label: "₹10,000 - ₹25,000" },
+    { id: "25k_50k", label: "₹25,000 - ₹50,000" },
+    { id: "50k_100k", label: "₹50,000 - ₹1,00,000" },
+    { id: "100k_plus", label: "₹1,00,000+" },
+    { id: "discuss", label: { en: "💬 Discuss on Call", hi: "💬 कॉल पर बात करें", gu: "💬 કોલ પર વાત કરો" } }
   ],
 
   // Storage Keys
   STORAGE_KEYS: {
-    AVAILABILITY: "karan_admin_availability",
-    BOOKINGS: "karan_admin_bookings",
-    WAITING_LIST: "karan_admin_waiting_list"
+    BOOKINGS: "navkar_admin_bookings",
+    LEGACY_BOOKINGS: "karan_admin_bookings",
+    WAITING_LIST: "navkar_admin_waiting_list",
+    LEGACY_WAITING_LIST: "karan_admin_waiting_list"
   }
 };
 
@@ -82,7 +70,8 @@ if (typeof window !== "undefined") {
   window.CHATBOT_CONFIG = CHATBOT_CONFIG;
   window.WHATSAPP_NUMBER = CHATBOT_CONFIG.WHATSAPP_NUMBER;
   window.DISPLAY_NUMBER = CHATBOT_CONFIG.DISPLAY_NUMBER;
-  window.AVAILABILITY_SOURCE = CHATBOT_CONFIG.AVAILABILITY_SOURCE;
+  window.SECONDARY_WHATSAPP_NUMBER = CHATBOT_CONFIG.SECONDARY_WHATSAPP_NUMBER;
+  window.SECONDARY_DISPLAY_NUMBER = CHATBOT_CONFIG.SECONDARY_DISPLAY_NUMBER;
 }
 
 if (typeof module !== "undefined" && module.exports) {
