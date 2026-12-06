@@ -11,7 +11,7 @@
         </script>
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <title>Karan Photography - Admin Dashboard</title>
+        <title>Navkar Photography - Admin Dashboard</title>
         <link href="https://fonts.googleapis.com" rel="preconnect"/>
         <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
         <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet"/>
@@ -734,18 +734,18 @@
     <body>
         <div class="admin-container">
             <div class="admin-header">
-                <h1>📸 Karan Photography</h1>
-                <p>Karan Side Admin Panel - Availability, Bookings &amp; Waiting List</p>
+                <h1>📸 Navkar Photography</h1>
+                <p>Navkar Photography Admin Panel - Bookings, Waiting List &amp; Gallery</p>
             </div>
 
             <div class="admin-content">
                 <!-- Login Section -->
                 <div class="login-section active">
                     <h2>Admin Login</h2>
-                    <input type="password" id="adminPassword" placeholder="Enter password (e.g. Karan2112)" autofocus />
+                    <input type="password" id="adminPassword" placeholder="Enter admin password" autofocus />
                     <button onclick="loginAdmin()">Login to Dashboard</button>
                     <p>
-                        Authorized access for Karan Photography
+                        Authorized access for Navkar Photography
                     </p>
                 </div>
 
@@ -754,11 +754,7 @@
                     <!-- Navigation Bar with Tabs -->
                     <div class="admin-navbar">
                         <div class="tab-buttons">
-                            <button class="tab-btn active" onclick="switchTab('availability')">
-                                <i class="fa-solid fa-calendar-days"></i> Availability / Calendar
-                                <span class="tab-badge" id="badgeAvail">0</span>
-                            </button>
-                            <button class="tab-btn" onclick="switchTab('bookings')">
+                            <button class="tab-btn active" onclick="switchTab('bookings')">
                                 <i class="fa-solid fa-clipboard-check"></i> Bookings
                                 <span class="tab-badge" id="badgeBookings">0</span>
                             </button>
@@ -775,97 +771,18 @@
                         </button>
                     </div>
 
-                    <!-- TAB 1: AVAILABILITY / CALENDAR -->
-                    <div class="tab-pane active" id="pane-availability">
-                        <div class="pane-header">
-                            <h2>Availability / Calendar</h2>
-                        </div>
-
-                        <!-- Special required banner -->
-                        <div class="admin-note-banner">
-                            <i class="fa-solid fa-circle-info fa-lg"></i>
-                            <span><b>Karan ahi thi j date + time block karse, website ma kai update karvani jarur nathi.</b> Chatbot directly reads live from this panel. (1 Hour Travel Buffer is auto-calculated).</span>
-                        </div>
-
-                        <!-- Add Block Slot Form -->
-                        <div class="slot-form-box">
-                            <h3><i class="fa-solid fa-plus-circle"></i> Add Blocked Slot</h3>
-                            <form id="addSlotForm" onsubmit="handleManualSlotAdd(event)">
-                                <div class="form-grid-4">
-                                    <div class="form-group-item">
-                                        <label for="blockDate">Date (DD-MM-YYYY)</label>
-                                        <input type="date" id="blockDate" required />
-                                    </div>
-                                    <div class="form-group-item">
-                                        <label for="blockStartTime">Start Time</label>
-                                        <input type="time" id="blockStartTime" required value="09:00" />
-                                    </div>
-                                    <div class="form-group-item">
-                                        <label for="blockEndTime">End Time</label>
-                                        <input type="time" id="blockEndTime" required value="11:00" />
-                                    </div>
-                                    <div class="form-group-item">
-                                        <label for="blockTitle">Title / Note</label>
-                                        <input type="text" id="blockTitle" placeholder="e.g. Wedding Shoot, Personal Work" required />
-                                    </div>
-                                </div>
-                                <button type="submit" class="btn-add-slot">
-                                    <i class="fa-solid fa-lock"></i> Save Blocked Slot
-                                </button>
-                            </form>
-                        </div>
-
-                        <!-- Quick Block Buttons Area -->
-                        <div class="quick-block-box">
-                            <div class="quick-block-title">
-                                <i class="fa-solid fa-bolt"></i> Quick Block for Selected Date:
-                            </div>
-                            <div class="quick-block-row">
-                                <button type="button" class="quick-block-btn fullday-btn" onclick="quickBlockFullDay()">
-                                    <i class="fa-solid fa-ban"></i> Block Full Day
-                                </button>
-                                <button type="button" class="quick-block-btn" onclick="quickBlockPreset('07:00', '10:00', 'Savare 7-10')">
-                                    🌅 Savare 7-10
-                                </button>
-                                <button type="button" class="quick-block-btn" onclick="quickBlockPreset('12:00', '15:00', 'Bapore 12-3')">
-                                    ☀️ Bapore 12-3
-                                </button>
-                                <button type="button" class="quick-block-btn" onclick="quickBlockPreset('16:00', '19:00', 'Sanje 4-7')">
-                                    🌇 Sanje 4-7
-                                </button>
-                                <button type="button" class="quick-block-btn" onclick="quickBlockPreset('19:00', '22:00', 'Raat 7-10')">
-                                    🌙 Raat 7-10
-                                </button>
-                            </div>
-                        </div>
-
-                        <!-- Saved Blocked Slots List -->
-                        <h3 style="margin-bottom: 14px; font-size: 20px;">Saved Blocked Slots</h3>
-                        <div class="table-responsive">
-                            <table class="admin-table">
-                                <thead>
-                                    <tr>
-                                        <th>Date</th>
-                                        <th>Time Interval</th>
-                                        <th>Title / Reason</th>
-                                        <th>Type</th>
-                                        <th>Actions</th>
-                                    </tr>
-                                </thead>
-                                <tbody id="availabilityTableBody">
-                                    <!-- Rendered dynamically -->
-                                </tbody>
-                            </table>
-                        </div>
-                    </div>
-
-                    <!-- TAB 2: BOOKINGS -->
-                    <div class="tab-pane" id="pane-bookings">
+                    <!-- TAB 1: BOOKINGS -->
+                    <div class="tab-pane active" id="pane-bookings">
                         <div class="pane-header">
                             <h2>Chatbot Bookings</h2>
                             <button class="export-btn" onclick="exportBookingsCSV()">
                                 <i class="fa-solid fa-file-csv"></i> Export CSV
                             </button>
+                        </div>
+
+                        <div class="admin-note-banner">
+                            <i class="fa-brands fa-whatsapp fa-lg"></i>
+                            <span>Official Booking WhatsApp Numbers: <b>+91 74330 67057</b> &amp; <b>+91 98256 98345</b>. Clicking <b>Chat</b> below opens WhatsApp directly to the <b>client's mobile number</b>.</span>
                         </div>
 
                         <div class="table-responsive">
@@ -874,11 +791,12 @@
                                     <tr>
                                         <th>Client</th>
                                         <th>Mobile</th>
-                                        <th>Shoot Type</th>
-                                        <th>Date &amp; Slot</th>
-                                        <th>Location</th>
-                                        <th>Style &amp; Details</th>
-                                        <th>Budget</th>
+                                        <th>Event</th>
+                                        <th>Date</th>
+                                        <th>Venue</th>
+                                        <th>Timings</th>
+                                        <th>Preferred Time</th>
+                                        <th>Preferred Budget</th>
                                         <th>Action</th>
                                     </tr>
                                 </thead>
@@ -978,13 +896,14 @@
         <script>
         // Storage keys
         const KEYS = {
-            AVAIL: (window.CHATBOT_CONFIG && window.CHATBOT_CONFIG.STORAGE_KEYS && window.CHATBOT_CONFIG.STORAGE_KEYS.AVAILABILITY) || 'karan_admin_availability',
-            BOOKINGS: (window.CHATBOT_CONFIG && window.CHATBOT_CONFIG.STORAGE_KEYS && window.CHATBOT_CONFIG.STORAGE_KEYS.BOOKINGS) || 'karan_admin_bookings',
-            WAITING: (window.CHATBOT_CONFIG && window.CHATBOT_CONFIG.STORAGE_KEYS && window.CHATBOT_CONFIG.STORAGE_KEYS.WAITING_LIST) || 'karan_admin_waiting_list'
+            BOOKINGS: (window.CHATBOT_CONFIG && window.CHATBOT_CONFIG.STORAGE_KEYS && window.CHATBOT_CONFIG.STORAGE_KEYS.BOOKINGS) || 'navkar_admin_bookings',
+            LEGACY_BOOKINGS: (window.CHATBOT_CONFIG && window.CHATBOT_CONFIG.STORAGE_KEYS && window.CHATBOT_CONFIG.STORAGE_KEYS.LEGACY_BOOKINGS) || 'karan_admin_bookings',
+            WAITING: (window.CHATBOT_CONFIG && window.CHATBOT_CONFIG.STORAGE_KEYS && window.CHATBOT_CONFIG.STORAGE_KEYS.WAITING_LIST) || 'navkar_admin_waiting_list',
+            LEGACY_WAITING: (window.CHATBOT_CONFIG && window.CHATBOT_CONFIG.STORAGE_KEYS && window.CHATBOT_CONFIG.STORAGE_KEYS.LEGACY_WAITING_LIST) || 'karan_admin_waiting_list'
         };
 
         // Authentication
-        const ACCEPTED_PASSWORDS = ['Karan2112', 'karan2112', 'karan', 'admin', 'your-secure-password-here'];
+        const ACCEPTED_PASSWORDS = ['Navkar2112', 'navkar2112', 'navkar', 'Karan2112', 'karan2112', 'karan', 'admin', 'your-secure-password-here'];
 
         function loginAdmin() {
             const val = document.getElementById('adminPassword').value.trim();
@@ -993,7 +912,7 @@
                 document.getElementById('dashboardSection').classList.add('active');
                 initDashboardData();
             } else {
-                alert('Invalid password! Please enter Karan2112');
+                alert('Invalid password! Please enter your admin password.');
             }
         }
 
@@ -1011,7 +930,6 @@
             const targetPane = document.getElementById('pane-' + tabId);
             if (targetPane) targetPane.classList.add('active');
 
-            // Find matching button
             const buttons = document.querySelectorAll('.tab-btn');
             buttons.forEach(btn => {
                 if (btn.getAttribute('onclick') && btn.getAttribute('onclick').includes(tabId)) {
@@ -1019,7 +937,6 @@
                 }
             });
 
-            if (tabId === 'availability') renderAvailability();
             if (tabId === 'bookings') renderBookings();
             if (tabId === 'waiting') renderWaitingList();
         }
@@ -1028,38 +945,23 @@
         // Data Getters & Setters
         // ----------------------------------------------------------------------
 
-        function getAvailabilityData() {
-            try {
-                const raw = localStorage.getItem(KEYS.AVAIL);
-                if (raw) return JSON.parse(raw);
-                const initialSeed = [
-                    {
-                        id: "BL-seed-1",
-                        date: "15-12-2026",
-                        startTime: "09:00",
-                        endTime: "11:00",
-                        title: "Wedding Shoot",
-                        isFullDay: false,
-                        autoBlocked: false,
-                        createdAt: new Date().toISOString()
-                    }
-                ];
-                localStorage.setItem(KEYS.AVAIL, JSON.stringify(initialSeed));
-                return initialSeed;
-            } catch (e) {
-                return [];
-            }
-        }
-
-        function saveAvailabilityData(data) {
-            localStorage.setItem(KEYS.AVAIL, JSON.stringify(data));
-            renderAvailability();
-        }
-
         function getBookingsData() {
             try {
                 const raw = localStorage.getItem(KEYS.BOOKINGS);
-                return raw ? JSON.parse(raw) : [];
+                const legacyRaw = localStorage.getItem(KEYS.LEGACY_BOOKINGS);
+                const current = raw ? JSON.parse(raw) : [];
+                const legacy = legacyRaw ? JSON.parse(legacyRaw) : [];
+                if (legacy.length === 0) return current;
+
+                const seen = new Set(current.map(b => b.id));
+                const merged = [...current];
+                legacy.forEach(item => {
+                    if (item && !seen.has(item.id)) {
+                        seen.add(item.id);
+                        merged.push(item);
+                    }
+                });
+                return merged;
             } catch (e) {
                 return [];
             }
@@ -1067,13 +969,27 @@
 
         function saveBookingsData(data) {
             localStorage.setItem(KEYS.BOOKINGS, JSON.stringify(data));
+            localStorage.removeItem(KEYS.LEGACY_BOOKINGS);
             renderBookings();
         }
 
         function getWaitingData() {
             try {
                 const raw = localStorage.getItem(KEYS.WAITING);
-                return raw ? JSON.parse(raw) : [];
+                const legacyRaw = localStorage.getItem(KEYS.LEGACY_WAITING);
+                const current = raw ? JSON.parse(raw) : [];
+                const legacy = legacyRaw ? JSON.parse(legacyRaw) : [];
+                if (legacy.length === 0) return current;
+
+                const seen = new Set(current.map(w => w.id));
+                const merged = [...current];
+                legacy.forEach(item => {
+                    if (item && !seen.has(item.id)) {
+                        seen.add(item.id);
+                        merged.push(item);
+                    }
+                });
+                return merged;
             } catch (e) {
                 return [];
             }
@@ -1081,166 +997,41 @@
 
         function saveWaitingData(data) {
             localStorage.setItem(KEYS.WAITING, JSON.stringify(data));
+            localStorage.removeItem(KEYS.LEGACY_WAITING);
             renderWaitingList();
         }
 
-        // Format helper: converts HTML date input (YYYY-MM-DD) to DD-MM-YYYY
-        function ymdToDmy(ymdStr) {
-            if (!ymdStr) return '';
-            const p = ymdStr.split('-');
-            if (p.length !== 3) return ymdStr;
-            return `${p[2]}-${p[1]}-${p[0]}`;
+        function formatClientWaDigits(mobile, existingWaDigits) {
+            if (existingWaDigits) return String(existingWaDigits).replace(/\D/g, '');
+            const digits = String(mobile || '').replace(/\D/g, '');
+            if (digits.length === 10) return '91' + digits;
+            return digits;
         }
 
-        function dmyToYmd(dmyStr) {
-            if (!dmyStr) return '';
-            const p = dmyStr.split('-');
-            if (p.length !== 3) return dmyStr;
-            return `${p[2]}-${p[1]}-${p[0]}`;
-        }
-
-        // ----------------------------------------------------------------------
-        // Tab 1: Availability
-        // ----------------------------------------------------------------------
-
-        function handleManualSlotAdd(e) {
-            e.preventDefault();
-            const dateInput = document.getElementById('blockDate').value;
-            const startTime = document.getElementById('blockStartTime').value;
-            const endTime = document.getElementById('blockEndTime').value;
-            const title = document.getElementById('blockTitle').value.trim();
-
-            if (!dateInput || !startTime || !endTime || !title) {
-                alert('Please fill all fields');
-                return;
-            }
-
-            const dmy = ymdToDmy(dateInput);
-            const slots = getAvailabilityData();
-
-            slots.push({
-                id: 'BL-' + Date.now(),
-                date: dmy,
-                startTime: startTime,
-                endTime: endTime,
-                title: title,
-                isFullDay: false,
-                autoBlocked: false,
-                createdAt: new Date().toISOString()
-            });
-
-            saveAvailabilityData(slots);
-            document.getElementById('blockTitle').value = '';
-            alert(`Blocked slot added for ${dmy}: ${startTime} - ${endTime}`);
-        }
-
-        function quickBlockFullDay() {
-            const dateInput = document.getElementById('blockDate').value;
-            if (!dateInput) {
-                alert('Please choose a Date first in the form above.');
-                document.getElementById('blockDate').focus();
-                return;
-            }
-            const dmy = ymdToDmy(dateInput);
-            const slots = getAvailabilityData();
-
-            slots.push({
-                id: 'FD-' + Date.now(),
-                date: dmy,
-                startTime: '00:00',
-                endTime: '23:59',
-                title: 'Full Day Booked / Blocked',
-                isFullDay: true,
-                autoBlocked: false,
-                createdAt: new Date().toISOString()
-            });
-
-            saveAvailabilityData(slots);
-            alert(`Full day blocked for ${dmy}`);
-        }
-
-        function quickBlockPreset(startTime, endTime, label) {
-            const dateInput = document.getElementById('blockDate').value;
-            if (!dateInput) {
-                alert('Please choose a Date first in the form above.');
-                document.getElementById('blockDate').focus();
-                return;
-            }
-            const dmy = ymdToDmy(dateInput);
-            const slots = getAvailabilityData();
-
-            slots.push({
-                id: 'PS-' + Date.now(),
-                date: dmy,
-                startTime: startTime,
-                endTime: endTime,
-                title: `Preset Block: ${label}`,
-                isFullDay: false,
-                autoBlocked: false,
-                createdAt: new Date().toISOString()
-            });
-
-            saveAvailabilityData(slots);
-            alert(`Blocked ${label} (${startTime} - ${endTime}) for ${dmy}`);
-        }
-
-        function deleteAvailabilitySlot(id) {
-            if (!confirm('Are you sure you want to delete this blocked slot?')) return;
-            let slots = getAvailabilityData();
-            slots = slots.filter(s => s.id !== id);
-            saveAvailabilityData(slots);
-        }
-
-        function renderAvailability() {
-            const slots = getAvailabilityData();
-            const badge = document.getElementById('badgeAvail');
-            if (badge) badge.textContent = slots.length;
-
-            const tbody = document.getElementById('availabilityTableBody');
-            if (!tbody) return;
-
-            if (slots.length === 0) {
-                tbody.innerHTML = `<tr><td colspan="5" class="empty-placeholder"><i class="fa-regular fa-calendar-xmark"></i>No blocked dates. Karan is completely free for all dates!</td></tr>`;
-                return;
-            }
-
-            // Sort slots by date (YYYY-MM-DD comparison)
-            const sorted = [...slots].sort((a, b) => {
-                const ymdA = dmyToYmd(a.date);
-                const ymdB = dmyToYmd(b.date);
-                return ymdA.localeCompare(ymdB);
-            });
-
-            tbody.innerHTML = sorted.map(slot => {
-                const timeText = slot.isFullDay ? '<strong>Akho Divas (Full Day)</strong>' : `${slot.startTime} - ${slot.endTime} (+1h buffer)`;
-                const tagClass = slot.autoBlocked ? 'tag-badge tag-auto' : 'tag-badge tag-manual';
-                const tagLabel = slot.autoBlocked ? 'Chatbot Hold' : 'Manual Block';
-
-                return `
-                    <tr>
-                        <td><strong>${slot.date}</strong></td>
-                        <td>${timeText}</td>
-                        <td>${escapeHtml(slot.title)}</td>
-                        <td><span class="${tagClass}">${tagLabel}</span></td>
-                        <td>
-                            <button class="btn-delete-row" onclick="deleteAvailabilitySlot('${slot.id}')">
-                                <i class="fa-solid fa-trash"></i> Delete
-                            </button>
-                        </td>
-                    </tr>
-                `;
-            }).join('');
+        function formatClientDisplayPhone(mobile) {
+            const str = String(mobile || '').trim();
+            if (!str) return '-';
+            if (str.startsWith('+')) return str;
+            const digits = str.replace(/\D/g, '');
+            if (digits.length === 10) return '+91 ' + digits;
+            return '+' + digits;
         }
 
         // ----------------------------------------------------------------------
-        // Tab 2: Bookings
+        // Tab 1: Bookings
         // ----------------------------------------------------------------------
 
-        function deleteBooking(id) {
+        async function deleteBooking(id) {
             if (!confirm('Are you sure you want to remove this booking?')) return;
             let list = getBookingsData();
             list = list.filter(b => b.id !== id);
             saveBookingsData(list);
+
+            try {
+                if (typeof BACKEND_URL !== 'undefined') {
+                    await fetch(`${BACKEND_URL}/api/chatbot-data?type=bookings&id=${encodeURIComponent(id)}`, { method: 'DELETE' });
+                }
+            } catch (e) {}
         }
 
         function renderBookings() {
@@ -1252,26 +1043,35 @@
             if (!tbody) return;
 
             if (bookings.length === 0) {
-                tbody.innerHTML = `<tr><td colspan="8" class="empty-placeholder"><i class="fa-solid fa-inbox"></i>No bookings yet. Leads from the chatbot will appear here automatically.</td></tr>`;
+                tbody.innerHTML = `<tr><td colspan="9" class="empty-placeholder"><i class="fa-solid fa-inbox"></i>No bookings yet. Enquiries from the chatbot will appear here automatically.</td></tr>`;
                 return;
             }
 
             tbody.innerHTML = bookings.map(b => {
-                const waUrl = `https://wa.me/91${b.mobile}?text=${encodeURIComponent('Hi ' + b.name + ', Karan here from Karan Photography regarding your ' + (b.shootType || 'shoot') + ' on ' + b.date + ' (' + b.timeSlot + ').')}`;
+                const eventName = b.event || b.shootType || 'Event';
+                const venueName = b.venue || b.location || '-';
+                const timingsVal = b.timings || b.timeSlot || '-';
+                const prefTimeVal = b.preferredTime || '-';
+                const budgetVal = b.preferredBudget || b.budget || '-';
+                const waDigits = formatClientWaDigits(b.mobile, b.waDigits);
+                const displayPhone = formatClientDisplayPhone(b.mobile);
+                const waUrl = `https://wa.me/${waDigits}?text=${encodeURIComponent('Hi ' + b.name + ', greetings from Navkar Photography regarding your ' + eventName + ' on ' + (b.date || '') + ' at ' + venueName + '.')}`;
+
                 return `
                     <tr>
                         <td><strong>${escapeHtml(b.name)}</strong></td>
-                        <td><a href="tel:+91${b.mobile}" style="color:inherit;">+91 ${b.mobile}</a></td>
-                        <td><span class="tag-badge tag-prewedding">${escapeHtml(b.shootType || 'Shoot')}</span></td>
-                        <td><strong>${b.date}</strong><br><small style="color:#777;">${escapeHtml(b.timeSlot || '')}</small></td>
-                        <td>${escapeHtml(b.location || '-')}</td>
-                        <td><small>${escapeHtml(b.indoorOutdoor || '')} · ${escapeHtml(b.photosVideo || '')} · ${escapeHtml(b.style || '')}</small></td>
-                        <td><strong>${escapeHtml(b.budget || '-')}</strong></td>
+                        <td><a href="tel:+${waDigits}" style="color:inherit;">${escapeHtml(displayPhone)}</a></td>
+                        <td><span class="tag-badge tag-prewedding">${escapeHtml(eventName)}</span></td>
+                        <td><strong>${escapeHtml(b.date || '-')}</strong></td>
+                        <td>${escapeHtml(venueName)}</td>
+                        <td>${escapeHtml(timingsVal)}</td>
+                        <td>${escapeHtml(prefTimeVal)}</td>
+                        <td><strong>${escapeHtml(budgetVal)}</strong></td>
                         <td style="white-space:nowrap;">
-                            <a href="${waUrl}" target="_blank" rel="noopener" class="btn-wa-link">
+                            <a href="${waUrl}" target="_blank" rel="noopener" class="btn-wa-link" title="Chat with client on WhatsApp">
                                 <i class="fa-brands fa-whatsapp"></i> Chat
                             </a>
-                            <button class="btn-delete-row" style="margin-left:4px;" onclick="deleteBooking('${b.id}')">
+                            <button class="btn-delete-row" style="margin-left:4px;" onclick="deleteBooking('${escapeHtml(b.id)}')">
                                 <i class="fa-solid fa-trash"></i>
                             </button>
                         </td>
@@ -1286,27 +1086,26 @@
                 alert('No bookings to export.');
                 return;
             }
-            const headers = ['ID', 'Name', 'Mobile', 'Shoot Type', 'Date', 'Time Slot', 'Location', 'Mode', 'Coverage', 'Style', 'Budget', 'Created At'];
+            const headers = ['ID', 'Name', 'Mobile', 'Event', 'Date', 'Venue', 'Timings', 'Preferred Time', 'Preferred Budget', 'Language', 'Created At'];
             const rows = bookings.map(b => [
                 b.id || '',
                 b.name || '',
                 b.mobile || '',
-                b.shootType || '',
+                b.event || b.shootType || '',
                 b.date || '',
-                b.timeSlot || '',
-                b.location || '',
-                b.indoorOutdoor || '',
-                b.photosVideo || '',
-                b.style || '',
-                b.budget || '',
+                b.venue || b.location || '',
+                b.timings || b.timeSlot || '',
+                b.preferredTime || '',
+                b.preferredBudget || b.budget || '',
+                b.language || '',
                 b.createdAt || ''
             ]);
 
-            downloadCSV(headers, rows, 'karan_photography_bookings.csv');
+            downloadCSV(headers, rows, 'navkar_photography_bookings.csv');
         }
 
         // ----------------------------------------------------------------------
-        // Tab 3: Waiting List
+        // Tab 2: Waiting List
         // ----------------------------------------------------------------------
 
         function deleteWaitingItem(id) {
@@ -1330,12 +1129,14 @@
             }
 
             tbody.innerHTML = list.map(item => {
-                const waUrl = `https://wa.me/91${item.mobile}?text=${encodeURIComponent('Hi ' + item.name + ', Karan from Karan Photography. Good news, your requested date ' + item.wantedDate + ' might be open now!')}`;
+                const waDigits = formatClientWaDigits(item.mobile);
+                const displayPhone = formatClientDisplayPhone(item.mobile);
+                const waUrl = `https://wa.me/${waDigits}?text=${encodeURIComponent('Hi ' + item.name + ', greetings from Navkar Photography. Good news, your requested date ' + item.wantedDate + ' is available!')}`;
                 const addedDate = item.createdAt ? new Date(item.createdAt).toLocaleDateString() : '-';
                 return `
                     <tr>
                         <td><strong>${escapeHtml(item.name)}</strong></td>
-                        <td><a href="tel:+91${item.mobile}" style="color:inherit;">+91 ${item.mobile}</a></td>
+                        <td><a href="tel:+${waDigits}" style="color:inherit;">${escapeHtml(displayPhone)}</a></td>
                         <td><strong>${escapeHtml(item.wantedDate)}</strong></td>
                         <td>${escapeHtml(item.wantedTimeSlot || 'Any Slot')}</td>
                         <td>${escapeHtml(item.shootType || '-')}</td>
@@ -1344,7 +1145,7 @@
                             <a href="${waUrl}" target="_blank" rel="noopener" class="btn-wa-link">
                                 <i class="fa-brands fa-whatsapp"></i> Contact
                             </a>
-                            <button class="btn-delete-row" style="margin-left:4px;" onclick="deleteWaitingItem('${item.id}')">
+                            <button class="btn-delete-row" style="margin-left:4px;" onclick="deleteWaitingItem('${escapeHtml(item.id)}')">
                                 <i class="fa-solid fa-trash"></i>
                             </button>
                         </td>
@@ -1359,7 +1160,7 @@
                 alert('No waiting list entries to export.');
                 return;
             }
-            const headers = ['ID', 'Name', 'Mobile', 'Wanted Date', 'Wanted Time Slot', 'Shoot Type', 'Created At'];
+            const headers = ['ID', 'Name', 'Mobile', 'Wanted Date', 'Wanted Time Slot', 'Event Type', 'Created At'];
             const rows = list.map(item => [
                 item.id || '',
                 item.name || '',
@@ -1370,7 +1171,7 @@
                 item.createdAt || ''
             ]);
 
-            downloadCSV(headers, rows, 'karan_photography_waiting_list.csv');
+            downloadCSV(headers, rows, 'navkar_photography_waiting_list.csv');
         }
 
         // CSV Downloader Utility
@@ -1399,15 +1200,44 @@
                 .replace(/'/g, '&#039;');
         }
 
-        function initDashboardData() {
-            // Set today's date in blockDate input
-            const today = new Date().toISOString().split('T')[0];
-            const dateEl = document.getElementById('blockDate');
-            if (dateEl) dateEl.value = today;
+        async function syncBookingsFromBackend() {
+            if (typeof BackendAPI === 'undefined' || !BackendAPI.getChatbotData) return;
+            try {
+                const remoteRows = await BackendAPI.getChatbotData('bookings');
+                if (!Array.isArray(remoteRows) || remoteRows.length === 0) return;
 
-            renderAvailability();
+                const localBookings = getBookingsData();
+                const byId = new Map();
+                localBookings.forEach(b => { if (b && b.id) byId.set(b.id, b); });
+
+                remoteRows.forEach(r => {
+                    if (!r || !r.id || byId.has(r.id)) return;
+                    byId.set(r.id, {
+                        id: r.id,
+                        name: r.name,
+                        mobile: r.mobile,
+                        event: r.shoot_type || r.event,
+                        date: r.date,
+                        venue: r.location || r.venue,
+                        timings: r.time_slot || r.timings,
+                        preferredTime: r.preferred_time || r.preferredTime || '-',
+                        preferredBudget: r.budget || r.preferredBudget || '-',
+                        language: r.language || '',
+                        createdAt: r.created_at || r.createdAt
+                    });
+                });
+
+                const merged = Array.from(byId.values()).sort((a, b) => {
+                    return new Date(b.createdAt || 0) - new Date(a.createdAt || 0);
+                });
+                saveBookingsData(merged);
+            } catch (e) {}
+        }
+
+        function initDashboardData() {
             renderBookings();
             renderWaitingList();
+            syncBookingsFromBackend();
         }
 
         // ----------------------------------------------------------------------
